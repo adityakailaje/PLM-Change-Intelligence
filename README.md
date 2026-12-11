@@ -15,7 +15,7 @@ Requires Python 3.12 or newer.
 ```powershell
 git clone https://github.com/adityakailaje/PLM-Change-Intelligence.git
 Set-Location PLM-Change-Intelligence
-py -3.12 -m venv .venv
+python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python -m app.database.seed
@@ -36,7 +36,7 @@ If PowerShell blocks activation scripts, use `Set-ExecutionPolicy -Scope Current
 ```sh
 git clone https://github.com/adityakailaje/PLM-Change-Intelligence.git
 cd PLM-Change-Intelligence
-python3.12 -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m app.database.seed
