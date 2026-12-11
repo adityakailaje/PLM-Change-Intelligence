@@ -1,0 +1,5 @@
+supplier_id,name,approval_status,commodity,site
+VND-001,Casting supplier 001,NotSpecified,Casting,
+VND-003,Input gear supplier 003,NotSpecified,Gears,
+VND-005,Bearing supplier 005,NotSpecified,Bearings,
+VND-006,Bearing supplier 006,NotSpecified,Bearings,

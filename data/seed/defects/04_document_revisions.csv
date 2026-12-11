@@ -1,0 +1,3 @@
+document_revision_id,document_id,revision_code,lifecycle_state,file_uri,checksum,issue_date
+DRW-FIX-001.B,DRW-FIX-001,B,Released,,,
+IP-FIX-001.A,IP-FIX-001,A,Released,,,2023-01-01

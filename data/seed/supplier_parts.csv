@@ -1,0 +1,4 @@
+supplier_id,item_id,approval_status,valid_from,valid_to
+VND-003,GEAR-INPUT-001,UnderEvaluation,2026-01-01,
+VND-005,BEARING-001,Approved,2026-01-01,
+VND-006,BEARING-001,UnderEvaluation,2026-01-01,

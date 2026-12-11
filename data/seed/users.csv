@@ -1,0 +1,9 @@
+user_id,role_id
+u_req,role_requester
+u_coord,role_plm_coordinator
+u_design,role_design_reviewer
+u_mfg,role_manufacturing_reviewer
+u_quality,role_quality_reviewer
+u_proc,role_procurement_reviewer
+u_admin,role_plm_administrator
+u_viewer,role_viewer

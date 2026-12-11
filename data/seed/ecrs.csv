@@ -1,0 +1,4 @@
+ecr_id,requester_id,target_item_id,change_type,old_value,proposed_value,reason,effectivity_start,effectivity_end,status
+ECR-024,u_req,GBX-HSG-001,dimensional_change,wall thickness: 4 mm,wall thickness: 5 mm,Address a reported structural-rigidity concern.,,,Submitted
+ECR-031,u_req,GEAR-INPUT-001,material_grade_change,material grade: STL-G1,material grade: STL-G2,,,,NeedsClarification
+ECR-037,u_req,BEARING-001,supplier_change,,,,,,NeedsClarification

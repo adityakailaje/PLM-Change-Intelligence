@@ -1,0 +1,77 @@
+{
+  "ecr_id": "ECR-031",
+  "target": "GEAR-INPUT-001.A",
+  "labelled_by": "Aditya",
+  "labelled_on": "2026-12-12",
+  "expected": [
+    {
+      "record_id": "CAD-GIN-001",
+      "link_basis": "direct",
+      "revision_need": "review_required",
+      "reviewer_function": "design",
+      "rationale": "The input gear CAD record is directly linked and must be checked for assumptions affected by the proposed material change.",
+      "evidence_refs": ["REL-008"]
+    },
+    {
+      "record_id": "DRW-GIN-001",
+      "link_basis": "direct",
+      "revision_need": "review_required",
+      "reviewer_function": "design",
+      "rationale": "The controlled input gear drawing is directly linked and requires design review; a drawing revision is not assumed solely from a material change.",
+      "evidence_refs": ["REL-009"]
+    },
+    {
+      "record_id": "SPEC-MAT-STL-001",
+      "link_basis": "direct",
+      "revision_need": "review_required",
+      "reviewer_function": "design",
+      "rationale": "This is the stored material specification for the current STL-G1 grade and provides the baseline for comparison.",
+      "evidence_refs": ["REL-010"]
+    },
+    {
+      "record_id": "SPEC-HT-001",
+      "link_basis": "direct",
+      "revision_need": "review_required",
+      "reviewer_function": "manufacturing",
+      "rationale": "The heat-treatment specification is directly linked; the scenario specifically requests review of heat-treatment or finishing implications.",
+      "evidence_refs": ["REL-011"]
+    },
+    {
+      "record_id": "PP-GEAR-001",
+      "link_basis": "direct",
+      "revision_need": "review_required",
+      "reviewer_function": "manufacturing",
+      "rationale": "The gear process plan is directly linked; manufacturing must decide whether the new grade changes process requirements.",
+      "evidence_refs": ["REL-012"]
+    },
+    {
+      "record_id": "IP-GIN-001",
+      "link_basis": "direct",
+      "revision_need": "review_required",
+      "reviewer_function": "quality",
+      "rationale": "The directly linked inspection plan requires review against the proposed material grade and acceptance requirements.",
+      "evidence_refs": ["REL-013"]
+    },
+    {
+      "record_id": "VND-003",
+      "link_basis": "direct",
+      "revision_need": "review_required",
+      "reviewer_function": "procurement_supplier",
+      "rationale": "A SupplierPart row associates VND-003 with GEAR-INPUT-001 and marks it UnderEvaluation; procurement must verify applicability and approval rather than assume it is an approved source.",
+      "evidence_refs": ["supplier_parts.csv: VND-003 / GEAR-INPUT-001"]
+    },
+    {
+      "record_id": "SPEC-MAT-STL-002",
+      "link_basis": "conditional",
+      "revision_need": "review_required",
+      "reviewer_function": "design",
+      "rationale": "A document titled for proposed grade STL-G2 exists, but it has no stored relationship to the input gear. Confirm that it is the intended and applicable specification before treating it as a product dependency.",
+      "evidence_refs": []
+    }
+  ],
+  "borderline_rationale": [
+    "The scenario intentionally lacks a rationale and requested effectivity; the ECR remains in NeedsClarification. These labels describe candidate records for review, not permission to proceed with impact analysis or implementation.",
+    "SPEC-MAT-STL-002 is included only as a conditional candidate because it matches the proposed grade label but is deliberately unlinked in the seed.",
+    "No validation/FEA record or separate finishing record is linked to GEAR-INPUT-001 in the seed, so none is invented or labelled as an existing impact."
+  ]
+}

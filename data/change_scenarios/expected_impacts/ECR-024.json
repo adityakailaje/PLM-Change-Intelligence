@@ -1,0 +1,117 @@
+{
+  "ecr_id": "ECR-024",
+  "target": "GBX-HSG-001.B",
+  "labelled_by": "Aditya",
+  "labelled_on": "2026-12-12",
+  "expected": [
+    {
+      "record_id": "CAD-HSG-001",
+      "link_basis": "direct",
+      "revision_need": "confirmed",
+      "reviewer_function": "design",
+      "rationale": "The wall-thickness change alters the housing geometry; the linked CAD definition must be updated for the proposed dimensional change.",
+      "evidence_refs": ["REL-001"]
+    },
+    {
+      "record_id": "DRW-HSG-001",
+      "link_basis": "direct",
+      "revision_need": "confirmed",
+      "reviewer_function": "design",
+      "rationale": "The linked controlled drawing must reflect and review the changed wall dimension.",
+      "evidence_refs": ["REL-002"]
+    },
+    {
+      "record_id": "PP-CAST-001",
+      "link_basis": "direct",
+      "revision_need": "review_required",
+      "reviewer_function": "manufacturing",
+      "rationale": "The stored manufacturing relationship is direct, but a manufacturing reviewer must determine whether the casting process needs revision.",
+      "evidence_refs": ["REL-003"]
+    },
+    {
+      "record_id": "PP-MACH-001",
+      "link_basis": "direct",
+      "revision_need": "review_required",
+      "reviewer_function": "manufacturing",
+      "rationale": "The stored manufacturing relationship is direct; allowance and machining operations need review, but a process revision is not established yet.",
+      "evidence_refs": ["REL-004"]
+    },
+    {
+      "record_id": "FEA-HSG-001",
+      "link_basis": "direct",
+      "revision_need": "review_required",
+      "reviewer_function": "design",
+      "rationale": "The linked structural-analysis evidence must be assessed against the proposed geometry; this label does not imply a pass/fail result.",
+      "evidence_refs": ["REL-005"]
+    },
+    {
+      "record_id": "IP-HSG-001",
+      "link_basis": "direct",
+      "revision_need": "review_required",
+      "reviewer_function": "quality",
+      "rationale": "The linked inspection plan requires review of measurement methods and acceptance criteria for the changed dimension.",
+      "evidence_refs": ["REL-006"]
+    },
+    {
+      "record_id": "SPEC-MAT-AL-001",
+      "link_basis": "direct",
+      "revision_need": "review_required",
+      "reviewer_function": "design",
+      "rationale": "The housing material specification is directly linked and should be checked for any dimensional or material assumptions affected by the change.",
+      "evidence_refs": ["REL-007"]
+    },
+    {
+      "record_id": "GEARBOX-ASSY-001",
+      "link_basis": "derived",
+      "revision_need": "review_required",
+      "reviewer_function": "design",
+      "rationale": "The housing is used by the standard gearbox assembly; review its BOM and configuration effectivity for the next approved production configuration.",
+      "evidence_refs": ["BOM-001"]
+    },
+    {
+      "record_id": "GEARBOX-ASSY-002",
+      "link_basis": "derived",
+      "revision_need": "review_required",
+      "reviewer_function": "design",
+      "rationale": "The housing is also used by the heavy-duty variant; review its BOM and configuration effectivity.",
+      "evidence_refs": ["BOM-011"]
+    },
+    {
+      "record_id": "CFG-STD-001",
+      "link_basis": "derived",
+      "revision_need": "review_required",
+      "reviewer_function": "design",
+      "rationale": "This configuration includes the target housing revision and is in scope for the requested next approved production configuration.",
+      "evidence_refs": ["configuration_items.csv: CFG-STD-001"]
+    },
+    {
+      "record_id": "CFG-HD-001",
+      "link_basis": "derived",
+      "revision_need": "review_required",
+      "reviewer_function": "design",
+      "rationale": "This configuration includes the target housing revision and must be considered alongside the standard variant.",
+      "evidence_refs": ["configuration_items.csv: CFG-HD-001"]
+    },
+    {
+      "record_id": "SUP-CAST-001",
+      "link_basis": "conditional",
+      "revision_need": "review_required",
+      "reviewer_function": "procurement_supplier",
+      "rationale": "The problem statement identifies conditional supplier communication. The seed has no item-to-supplier-specification relationship, so this is not a confirmed dependency.",
+      "evidence_refs": []
+    },
+    {
+      "record_id": "WI-ASSY-001",
+      "link_basis": "conditional",
+      "revision_need": "review_required",
+      "reviewer_function": "manufacturing",
+      "rationale": "An assembly work-instruction impact is plausible, but no stored relationship connects this document to the target; review only if assembly instructions encode the changed dimension.",
+      "evidence_refs": []
+    }
+  ],
+  "borderline_rationale": [
+    "PP-CAST-001 and PP-MACH-001 are direct because REL-003 and REL-004 are stored links; whether either process plan needs revision remains review_required.",
+    "SUP-CAST-001 and WI-ASSY-001 are conditional because the scenario requests consideration but the seed contains no supported direct link to the housing.",
+    "The housing is present in both standard and heavy-duty configuration membership. Neither configuration label implies the proposed change has been approved."
+  ]
+}

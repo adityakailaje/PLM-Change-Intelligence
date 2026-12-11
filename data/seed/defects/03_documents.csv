@@ -1,0 +1,3 @@
+document_id,title,document_type,owner_function,controlled_flag
+DRW-FIX-001,Defect fixture drawing,DRW,design,true
+IP-FIX-001,Defect fixture inspection plan,IP,quality,true

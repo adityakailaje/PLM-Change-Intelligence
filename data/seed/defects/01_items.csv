@@ -1,0 +1,7 @@
+item_id,name,category,description,unit,owner_function
+GEARBOX-ASSY-900,Defect fixture gearbox,assembly,Validation-only fixture,each,design
+FIX-PIN-001,Defect fixture pin,component,Obsolete revision used by fixture assembly,each,design
+FIX-PLATE-001,Defect fixture plate,component,Stale drawing link fixture,each,design
+FIX-BRKT-001,Defect fixture bracket,component,Overlapping effectivity fixture,each,design
+SA-FIX-A-900,Defect fixture subassembly A,assembly,First side of fixture BOM cycle,each,design
+SA-FIX-B-900,Defect fixture subassembly B,assembly,Second side of fixture BOM cycle,each,design

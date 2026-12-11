@@ -1,0 +1,20 @@
+document_id,title,document_type,owner_function,controlled_flag
+CAD-HSG-001,Housing CAD model,CAD,design,true
+DRW-HSG-001,Housing engineering drawing,DRW,design,true
+PP-CAST-001,Housing casting process plan,PP,manufacturing,true
+PP-MACH-001,Housing machining process plan,PP,manufacturing,true
+FEA-HSG-001,Housing structural analysis,FEA,design,true
+IP-HSG-001,Housing inspection plan,IP,quality,true
+SUP-CAST-001,Casting supplier specification,SUP,procurement_supplier,true
+SPEC-MAT-AL-001,Housing aluminum material specification,SPEC,design,true
+CAD-GIN-001,Input gear CAD model,CAD,design,true
+DRW-GIN-001,Input gear engineering drawing,DRW,design,true
+SPEC-MAT-STL-001,Input gear material specification - STL-G1,SPEC,design,true
+SPEC-MAT-STL-002,Input gear material specification - STL-G2,SPEC,design,true
+SPEC-HT-001,Input gear heat-treatment specification,SPEC,manufacturing,true
+PP-GEAR-001,Input gear manufacturing process plan,PP,manufacturing,true
+IP-GIN-001,Input gear inspection plan,IP,quality,true
+PS-BRG-001,Bearing purchase specification,PS,procurement_supplier,true
+IP-BRG-001,Bearing incoming inspection plan,IP,quality,true
+CERT-BRG-001,Bearing conformity certificate,CERT,quality,true
+WI-ASSY-001,Assembly work instruction,WI,manufacturing,true

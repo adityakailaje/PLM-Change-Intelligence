@@ -554,4 +554,55 @@ The table lists named identifiers in the supplied problem statement, Week 1 plan
 | `ADR-004` | Architecture Decision Record | Numbered decision referenced by the Week 1 plan. |
 | `ADR-005` | Architecture Decision Record | Numbered decision referenced by the Week 1 plan. |
 
-All clean-seed records, expected-impact labels, and scenario references use `GEARBOX-ASSY-001` for the top-level gearbox assembly. Add a new ID here before referencing it in seed or scenario data.
+### Day 5 clean-seed IDs
+
+The following IDs are allocated to the source-specified clean-seed records. `BOMLine` and `Relationship` IDs are stable row IDs assigned sequentially to the plan's explicitly enumerated rows; document revision `.A` IDs are the initial revisions of named documents whose revision code was not specified.
+
+| ID | Record type | Notes |
+| --- | --- | --- |
+| `PP-CAST-001.A` | DocumentRevision | Initial revision; linked to GBX-HSG-001.B. |
+| `PP-MACH-001.A` | DocumentRevision | Initial revision; linked to GBX-HSG-001.B. |
+| `FEA-HSG-001.A` | DocumentRevision | Initial revision; linked to GBX-HSG-001.B. |
+| `IP-HSG-001.A` | DocumentRevision | Initial revision; linked to GBX-HSG-001.B. |
+| `SUP-CAST-001.A` | DocumentRevision | Initial supplier-specification revision. |
+| `CAD-GIN-001.A` | DocumentRevision | Initial input-gear CAD revision. |
+| `DRW-GIN-001.A` | DocumentRevision | Initial input-gear drawing revision. |
+| `SPEC-MAT-STL-001.A` | DocumentRevision | Initial STL-G1 specification revision. |
+| `SPEC-MAT-STL-002.A` | DocumentRevision | Initial unlinked STL-G2 specification revision. |
+| `SPEC-HT-001.A` | DocumentRevision | Initial heat-treatment specification revision. |
+| `PP-GEAR-001.A` | DocumentRevision | Initial input-gear process-plan revision. |
+| `IP-GIN-001.A` | DocumentRevision | Initial input-gear inspection-plan revision. |
+| `PS-BRG-001.A` | DocumentRevision | Initial bearing purchase-specification revision. |
+| `IP-BRG-001.A` | DocumentRevision | Initial bearing inspection-plan revision. |
+| `CERT-BRG-001.A` | DocumentRevision | Initial bearing certificate revision. |
+| `WI-ASSY-001.A` | DocumentRevision | Initial assembly work-instruction revision; no stored item link. |
+| `BOM-001` through `BOM-014` | BOMLine | Sequential IDs for the 14 specified standard and heavy-duty structure lines. |
+| `REL-001` through `REL-007` | Relationship | Housing links to its seven specified technical document revisions. |
+| `REL-008` through `REL-013` | Relationship | Input-gear links to its six specified document revisions. |
+| `REL-014` through `REL-016` | Relationship | Bearing links to its three specified document revisions. |
+| `REL-017` | Relationship | SUP-CAST-001.A supplied_by VND-001. |
+| `role_requester` | Role | Seed role for u_req. |
+| `role_plm_coordinator` | Role | Seed role for u_coord. |
+| `role_design_reviewer` | Role | Seed role for u_design. |
+| `role_manufacturing_reviewer` | Role | Seed role for u_mfg. |
+| `role_quality_reviewer` | Role | Seed role for u_quality. |
+| `role_procurement_reviewer` | Role | Seed role for u_proc. |
+| `role_plm_administrator` | Role | Seed role for u_admin. |
+| `role_viewer` | Role | Seed role for u_viewer. |
+
+### Deterministic filler allocation
+
+Filler records are generated from the following reserved ranges; the checked-in CSVs are the source rows consumed by the ordinary seed command:
+
+| Allocation | Record type | Notes |
+| --- | --- | --- |
+| `FILLER-PART-001` through `FILLER-PART-039` | Item | Synthetic components used only as filler BOM children and supplier parts. |
+| `FILLER-PART-001.A` through `FILLER-PART-031.B`; `FILLER-PART-032.A` through `FILLER-PART-039.C` | ItemRevision | Revisions A/B for the first 31 components and A/B/C for the last eight. |
+| `CAD-FILLER-001` through `CAD-FILLER-028`; `DRW-FILLER-001` through `DRW-FILLER-028` | Document | Filler CAD and drawing records. |
+| `SPEC-FILLER-001` through `SPEC-FILLER-011` | Document | Filler technical specifications. |
+| `PP-FILLER-001` through `PP-FILLER-007`; `IP-FILLER-001` through `IP-FILLER-007` | Document | Filler process and inspection plans. |
+| `BOM-015` through `BOM-070` | BOMLine | Filler BOM rows; their only non-filler endpoints are the two listed subassembly parents. |
+| `REL-018` through `REL-098` | Relationship | Filler item-revision to document-revision links. |
+| `VND-002`, `VND-004`, `VND-007`, `VND-008` | Supplier | Filler supplier allocations. |
+
+`ConfigurationItem` rows use the composite primary key (`config_id`, `item_revision_id`) and therefore have no additional ID. All clean-seed records, expected-impact labels, and scenario references use `GEARBOX-ASSY-001` for the top-level gearbox assembly. Add a new ID here before referencing it in seed or scenario data.

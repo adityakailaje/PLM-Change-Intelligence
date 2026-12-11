@@ -1,0 +1,3 @@
+relationship_id,source_item_revision_id,source_document_revision_id,target_document_revision_id,target_supplier_id,relationship_type,provenance
+REL-900,FIX-PLATE-001.A,,DRW-FIX-001.B,,described_by,stored
+REL-901,FIX-PLATE-001.B,,IP-FIX-001.A,,inspected_by,stored

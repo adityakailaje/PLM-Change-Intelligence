@@ -1,47 +1,79 @@
 # PLM-Change-Intelligence
 
-## Purpose
-
-E-CIA is a mini-PLM engineering-change intelligence prototype for exploring engineering change workflows and their impact. It is an independent project.
+E-CIA is a mini-PLM engineering-change intelligence prototype for exploring engineering-change workflows and impact analysis.
 
 ## Disclaimer
 
-This project uses synthetic data only. It is independent and is not affiliated with or endorsed by any PLM vendor. It is a prototype, not a production decision system.
+This independent prototype uses synthetic data only. It is not affiliated with or endorsed by any PLM vendor, and it is not a production decision system.
 
 ## Quickstart
 
-Requires Python 3.12.
+Requires Python 3.12 or newer.
 
 ### Windows (PowerShell)
 
 ```powershell
+git clone https://github.com/adityakailaje/PLM-Change-Intelligence.git
+Set-Location PLM-Change-Intelligence
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
+python -m app.database.seed
+uvicorn app.api.main:app --reload
 ```
 
-If PowerShell blocks activation scripts, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, then activate the environment.
+Open [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) for the interactive API. In a second terminal, run:
+
+```powershell
+python -m pytest -q
+ruff check .
+```
+
+If PowerShell blocks activation scripts, use `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, or invoke `.venv\Scripts\python.exe` and `.venv\Scripts\ruff.exe` directly.
 
 ### macOS/Linux
 
 ```sh
+git clone https://github.com/adityakailaje/PLM-Change-Intelligence.git
+cd PLM-Change-Intelligence
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+python -m app.database.seed
+uvicorn app.api.main:app --reload
 ```
+
+Open [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs). In a second terminal, run `python -m pytest -q` and `ruff check .`.
+
+### Seed behavior
+
+`python -m app.database.seed` validates checked-in CSVs, drops and recreates the SQLite schema, and loads the reproducible clean seed. The database is at `data/ecia.db` and is intentionally ignored by Git; the CSV files are the source of truth. **Seeding is destructive to the local database.**
+
+Use `python -m app.database.seed --with-defects` only when testing the isolated validation fixture. It rebuilds the database and adds deliberately invalid records. Run the normal seed command again to restore the clean database.
+
+## API
+
+- `GET /health`
+- `GET /items/{item_id}`
+- `GET /items/{item_id}/revisions`
+- `GET /items/{item_id}/bom?levels=1|all&as_of=YYYY-MM-DD`
+- `GET /items/{item_id}/where-used?as_of=YYYY-MM-DD`
+- `GET /items/{item_id}/documents?as_of=YYYY-MM-DD`
+
+When omitted, `as_of` defaults to the current date. Provide a fixed date for reproducible historical queries. Unknown records return a structured 404; a detected BOM cycle returns 409 and includes its cycle path. This Week 1 mock adapter is read-only; change-record writes are not implemented.
 
 ## Repository layout
 
 ```text
-app/                    Application packages (API, database, PLM, graph, agents, RAG, validation, UI, schemas)
-data/                   Synthetic documents, seed records, and change scenarios
-docs/                   Project documentation and evidence
-scripts/                Project scripts
-tests/                  Unit, integration, and workflow tests
+app/                    API, database, PLM, graph, agent, RAG, UI and schema packages
+data/                   Synthetic seed records and change scenarios
+docs/                   Decisions, architecture, process and evaluation documentation
+scripts/                Reproducible project maintenance scripts
+tests/                  Unit and integration tests
 requirements.txt        Direct dependencies
 requirements-lock.txt   Resolved dependency versions
 ```
 
 ## Status
 
-Week 1 scaffold is in place. Application modules and tests have not been implemented yet; currently, `pytest -q` reports that no tests are present.
+Week 1 provides constraint-enforcing SQLAlchemy models and SQLite setup, Pydantic read models, deterministic clean and defect seeding, a read-only PLM adapter, and FastAPI read endpoints. The expected-impact labels and defect manifest are authored evaluation ground truth; review and freeze them according to `docs/evaluation_protocol.md` before detector development.

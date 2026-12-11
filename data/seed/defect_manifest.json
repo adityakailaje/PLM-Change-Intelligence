@@ -1,0 +1,131 @@
+[
+  {
+    "defect_id": "D-01",
+    "category": "MISSING_BOM_CHILD",
+    "expected_rule_id": "BOM-MISSING-CHILD",
+    "records": [
+      "GEARBOX-ASSY-900.A",
+      "BOM-900",
+      "PART-GHOST-999"
+    ],
+    "expected_missing": [
+      "PART-GHOST-999"
+    ],
+    "expected_severity": "BLOCK",
+    "detection_stage": "static",
+    "description": "BOM-900 in GEARBOX-ASSY-900.A references PART-GHOST-999, which is intentionally absent."
+  },
+  {
+    "defect_id": "D-02",
+    "category": "OBSOLETE_REVISION_USE",
+    "expected_rule_id": "REV-OBSOLETE-USE",
+    "records": [
+      "GEARBOX-ASSY-900.A",
+      "BOM-901",
+      "FIX-PIN-001.A"
+    ],
+    "expected_missing": [],
+    "expected_severity": "BLOCK",
+    "detection_stage": "static",
+    "description": "BOM-901 uses FIX-PIN-001.A even though that item revision is Obsolete."
+  },
+  {
+    "defect_id": "D-03",
+    "category": "STALE_DRAWING_LINK",
+    "expected_rule_id": "REV-DOC-MISMATCH",
+    "records": [
+      "FIX-PLATE-001.A",
+      "FIX-PLATE-001.B",
+      "DRW-FIX-001.B",
+      "REL-900"
+    ],
+    "expected_missing": [],
+    "expected_severity": "WARN",
+    "detection_stage": "static",
+    "description": "Released DRW-FIX-001.B is linked by REL-900 to FIX-PLATE-001.A while FIX-PLATE-001.B is the current Released revision."
+  },
+  {
+    "defect_id": "D-04",
+    "category": "EFFECTIVITY_OVERLAP",
+    "expected_rule_id": "EFF-OVERLAP",
+    "records": [
+      "FIX-BRKT-001.A",
+      "FIX-BRKT-001.B"
+    ],
+    "expected_missing": [],
+    "expected_severity": "BLOCK",
+    "detection_stage": "static",
+    "description": "Released revisions FIX-BRKT-001.A and FIX-BRKT-001.B have overlapping date effectivity from 2024-06-01 through 2024-12-31."
+  },
+  {
+    "defect_id": "D-05",
+    "category": "BOM_CYCLE",
+    "expected_rule_id": "BOM-CYCLE",
+    "records": [
+      "SA-FIX-A-900.A",
+      "SA-FIX-B-900.A",
+      "BOM-902",
+      "BOM-903",
+      "BOM-907"
+    ],
+    "expected_missing": [],
+    "expected_severity": "BLOCK",
+    "detection_stage": "static",
+    "description": "GEARBOX-ASSY-900.A contains SA-FIX-A-900.A through BOM-907; BOM-902 and BOM-903 form the cycle SA-FIX-A-900.A to SA-FIX-B-900.A to SA-FIX-A-900.A."
+  },
+  {
+    "defect_id": "D-06",
+    "category": "STALE_INSPECTION_PLAN",
+    "expected_rule_id": "QUAL-STALE-PLAN",
+    "records": [
+      "FIX-PLATE-001.B",
+      "IP-FIX-001.A",
+      "REL-901"
+    ],
+    "expected_missing": [],
+    "expected_severity": "WARN",
+    "detection_stage": "static",
+    "description": "IP-FIX-001.A was issued on 2023-01-01, before the latest Released revision FIX-PLATE-001.B was released on 2024-06-01."
+  },
+  {
+    "defect_id": "D-07",
+    "category": "INVALID_BOM_QUANTITY",
+    "expected_rule_id": "BOM-QTY-INVALID",
+    "records": [
+      "BOM-904",
+      "GEARBOX-ASSY-900.A",
+      "FIX-PLATE-001.B"
+    ],
+    "expected_missing": [],
+    "expected_severity": "BLOCK",
+    "detection_stage": "static",
+    "description": "BOM-904 has quantity 0, which violates the positive-quantity requirement."
+  },
+  {
+    "defect_id": "D-08",
+    "category": "DUPLICATE_BOM_LINE",
+    "expected_rule_id": "BOM-DUPLICATE",
+    "records": [
+      "BOM-905",
+      "BOM-906",
+      "GEARBOX-ASSY-900.A",
+      "FIX-BRKT-001.A"
+    ],
+    "expected_missing": [],
+    "expected_severity": "WARN",
+    "detection_stage": "static",
+    "description": "BOM-905 and BOM-906 duplicate the same parent, child, and find number."
+  },
+  {
+    "defect_id": "D-09",
+    "category": "UNAUTHORIZED_APPROVAL",
+    "expected_rule_id": "AUTH-DENIED",
+    "records": [
+      "u_viewer"
+    ],
+    "expected_missing": [],
+    "expected_severity": "REJECT",
+    "detection_stage": "runtime",
+    "description": "The read-only user u_viewer attempts to approve an ECO. The backend must deny the action and record the authorization attempt; no static ECO fixture row is required."
+  }
+]

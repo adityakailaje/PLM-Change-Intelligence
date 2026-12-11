@@ -1,0 +1,9 @@
+role_id
+role_requester
+role_plm_coordinator
+role_design_reviewer
+role_manufacturing_reviewer
+role_quality_reviewer
+role_procurement_reviewer
+role_plm_administrator
+role_viewer

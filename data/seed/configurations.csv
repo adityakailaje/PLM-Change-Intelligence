@@ -1,0 +1,3 @@
+config_id,name,top_item_revision_id,effectivity_start,effectivity_end
+CFG-STD-001,Standard gearbox configuration,GEARBOX-ASSY-001.C,2026-01-01,
+CFG-HD-001,Heavy-duty gearbox configuration,GEARBOX-ASSY-002.A,2026-01-01,

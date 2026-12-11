@@ -87,6 +87,10 @@ Add `ProductConfiguration` with `config_id`, `name`, `top_item_revision_id` and 
 
 The prototype can distinguish named product variants and determine whether a configuration applies on a date. Configuration effectivity follows the shared inclusive-start, exclusive-end date convention.
 
+### Implementation note
+
+For the current prototype iteration, the database is rebuilt from seed files rather than migrated. `app/database/init_db.py` intentionally drops and recreates all ORM tables; seed loading is a separate step. No migration tool is used this month, and the init script must only be run when a rebuild is intended.
+
 ## ADR-006: Add ConfigurationItem Membership
 
 - Status: Accepted

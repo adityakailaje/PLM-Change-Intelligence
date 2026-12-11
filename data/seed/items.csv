@@ -1,0 +1,12 @@
+item_id,name,category,description,unit,owner_function
+GEARBOX-ASSY-001,Standard gearbox assembly,assembly,,,design
+GEARBOX-ASSY-002,Heavy-duty gearbox assembly,assembly,,,design
+GBX-HSG-001,Gearbox housing,component,,,design
+GEAR-INPUT-001,Input gear,component,,,design
+GEAR-OUTPUT-001,Output gear,component,,,design
+BEARING-001,Bearing,component,,,design
+SHAFT-001,Input shaft,component,,,design
+SHAFT-002,Output shaft,component,,,design
+FASTENER-001,Fastener,component,,,design
+SA-INSHAFT-001,Input-shaft subassembly,assembly,,,design
+SA-OUTSHAFT-001,Output-shaft subassembly,assembly,,,design
