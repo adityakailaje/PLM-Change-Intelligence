@@ -2,7 +2,107 @@
 
 Record significant architecture decisions here. Keep entries append-only; supersede earlier decisions rather than rewriting their history.
 
-No architecture decisions have been recorded yet.
+## ADR-001: Require All Applicable Functional Approvals
+
+- Status: Accepted
+- Date: 2026-12-12
+
+### Context
+
+Section 6.2 assigns the PLM change coordinator responsibility for reviewing package completeness and coordinating the workflow. Technical assessment belongs to the design, manufacturing, quality and procurement / supplier reviewers as applicable. A coordinator-only approval would bypass those functional reviews and conflict with the human-governed approval checkpoint.
+
+### Decision
+
+An ECO may enter `Approved` only after every required functional reviewer has approved their assigned review task and all blocking validation issues are cleared. Required functions are determined from the change and its affected records. The PLM change coordinator verifies completeness and may reject or request rework, but cannot replace a required functional approval or approve alone. The requester cannot approve their own change. The backend enforces these checks; the AI service cannot approve or release an ECO.
+
+### Consequences
+
+Approval is traceable by reviewer, function and decision, and no single coordinator can bypass required reviews. The workflow must determine required functions, assign review tasks and block approval until all required decisions and validations are complete. This can add review time when several functions are affected.
+
+## ADR-002: Use Date-Based Effectivity and Controlled Lifecycle Transitions
+
+- Status: Accepted
+- Date: 2026-12-12
+
+### Context
+
+The prototype needs consistent rules for determining which item revision is current and when BOM structure applies. Lifecycle progression must also be constrained so revisions cannot bypass review or release.
+
+### Decision
+
+Effectivity is date-based only, with inclusive start dates and exclusive end dates. `BOMLine` effectivity determines when a parent-child structure line applies; `ItemRevision` effectivity determines which revision is current. At most one `Released` revision per item may be effective on any date. ItemRevision and DocumentRevision lifecycle transitions are limited to `InWork` to `InReview`, `InReview` to `Released`, and `Released` to either `Superseded` or `Obsolete`. Backend services enforce these rules.
+
+### Consequences
+
+Date-based queries have consistent boundary behavior, and BOM structure effectivity remains distinct from revision effectivity. Validation must detect overlapping effective `Released` revisions for an item. Lifecycle changes that are not listed are rejected unless a future decision explicitly permits them.
+
+## ADR-005: Add ProductConfiguration
+
+- Status: Accepted
+- Date: 2026-12-12
+
+### Context
+
+F-04 identifies configurations as required by where-used analysis and Scenario C, but Section 10.2 has no configuration entity.
+
+### Decision
+
+Add `ProductConfiguration` with `config_id`, `name`, `top_item_revision_id` and date-based effectivity. `top_item_revision_id` references the root assembly revision. Configuration identifiers use the `CFG-` family.
+
+### Consequences
+
+The prototype can distinguish named product variants and determine whether a configuration applies on a date. Configuration effectivity follows the shared inclusive-start, exclusive-end date convention.
+
+## ADR-006: Add ConfigurationItem Membership
+
+- Status: Accepted
+- Date: 2026-12-12
+
+### Context
+
+Scenario C and F-04 require reporting affected configurations. A root assembly alone does not provide a direct many-to-many lookup from a configuration to the item revisions selected for it.
+
+### Decision
+
+Add `ConfigurationItem` with composite primary key (`config_id`, `item_revision_id`) and foreign keys to `ProductConfiguration` and `ItemRevision`. Membership represents the item revisions selected for that configuration. `BOMLine` remains authoritative for product structure; membership must agree with the effective BOM expansion and cannot silently replace or contradict BOM relationships.
+
+### Consequences
+
+Configuration impact queries can identify which variants include an affected revision. Validation must check membership against the configuration's root revision, BOM and effectivity.
+
+## ADR-007: Add SupplierPart Approved-Source Records
+
+- Status: Accepted
+- Date: 2026-12-12
+
+### Context
+
+Scenario C changes the supplier for a bearing. A `Supplier` record alone cannot say which supplier is approved or under evaluation for a particular item, or for what date range.
+
+### Decision
+
+Add `SupplierPart` with `supplier_id`, `item_id`, `approval_status`, `valid_from` and `valid_to`. Use (`supplier_id`, `item_id`, `valid_from`) as its composite primary key so successive approval periods can be represented. Keep supplier-level status separate from item-specific source approval.
+
+### Consequences
+
+The prototype can trace current and proposed approved sources for Scenario C without inferring approval from the existence of a supplier or material record. Queries must apply validity dates when checking approval at a given date.
+
+## ADR-008: Model Design Links as Revision-Level Relationships
+
+- Status: Accepted
+- Date: 2026-12-12
+
+### Context
+
+F-06 requires design-document links to connect specific item revisions to specific document revisions. Linking only base item or document identities would lose revision-level traceability. The product structure also needs a single authoritative representation.
+
+### Decision
+
+Store parent-child BOM structure only in `BOMLine`. Store other typed links in `Relationship`, with an enumerated `relationship_type` and typed endpoints. Design links use `described_by` from `ItemRevision` to `DocumentRevision`; other document-link types use the corresponding document prefixes and revision endpoints defined in `docs/data_dictionary.md`. `supplied_by` connects a supplier-specification `DocumentRevision` to a `Supplier`. Each relationship has a `provenance` value of `stored`, `derived` or `rule`.
+
+### Consequences
+
+Design and other document links retain revision-specific traceability, while BOM traversal has one authoritative source. Validation must enforce the allowed relationship types, endpoint kinds, and document prefixes. Consumers can distinguish explicitly stored links from derived links and rule-generated recommendations by provenance.
 
 ## Record template
 
