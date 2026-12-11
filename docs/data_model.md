@@ -154,7 +154,6 @@ erDiagram
     UserRole {
         TEXT user_id PK
         TEXT role_id
-        JSON permitted_actions
     }
 
     AuditEvent {
@@ -166,6 +165,7 @@ erDiagram
         JSON before_state
         JSON after_state
         DATETIME timestamp
+        TEXT correlation_type
         TEXT correlation_id
     }
 
@@ -195,6 +195,10 @@ erDiagram
 
 - `BOMLine` alone stores parent-child product structure. `Relationship` does not contain `part_of`, `has_revision`, or `where_used_in` values.
 - `Relationship` endpoints are typed revision or supplier foreign keys. Exactly one source and one target column is populated for each edge.
+- Backend validation enforces that each `relationship_type` uses its documented endpoint columns and document prefix; endpoint foreign keys alone do not enforce this rule.
+- Drawing-link staleness compares a `described_by` link's item revision with the unique `Released` item revision effective on the assessment date. The data dictionary documents the lifecycle checks and the limitation that no current-drawing marker is defined.
+- Polymorphic references are validated by the backend; `UserRole.role_id` and `WorkflowTask.assignee_role` resolve against the static role policy rather than a Role table.
+- Effective user permissions are derived from the role policy; they are not duplicated on `UserRole`.
 - Allowed relationship types are `described_by`, `specified_by`, `manufactured_by`, `inspected_by`, `validated_by`, `instructed_by`, `purchased_per`, `certified_by`, and `supplied_by`.
 - `provenance` is enumerated as `stored`, `derived`, or `rule`.
 - Lifecycle and effectivity rules, field constraints, and ID formats are authoritative in the [data dictionary](./data_dictionary.md).

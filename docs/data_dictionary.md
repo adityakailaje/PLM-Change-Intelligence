@@ -18,7 +18,7 @@ This file is the single source of truth for the prototype's tables, fields, reco
 | ECO | Section 10.2 | Engineering Change Order and approval/implementation state. |
 | WorkflowTask | Section 10.2 | Function-specific work assigned for an ECO. |
 | Approval | Section 10.2 | Human reviewer decision for an ECO. |
-| UserRole | Section 10.2 | Prototype user identity, role and permitted actions. |
+| UserRole | Section 10.2 | Prototype user identity and assigned role; permissions come from the role policy. |
 | AuditEvent | Section 10.2 | Immutable record of a state-changing or authorization event. |
 | ProductConfiguration | Added for F-04 | Named, date-effective product variant rooted at an item revision. |
 | ConfigurationItem | Added for F-04 | Explicit many-to-many membership of item revisions in configurations. |
@@ -74,7 +74,7 @@ Each field is listed with its logical type, nullability/required status, constra
 | --- | --- | --- | --- | --- | --- |
 | `item_id` | `TEXT` | Yes | PK; item ID format. | `GEAR-INPUT-001` | Stable component or assembly identity. |
 | `name` | `TEXT` | Yes | Non-empty. | Gearbox housing | Human-readable name. |
-| `category` | `TEXT` | Yes | Controlled vocabulary to be maintained with seed data. | component | Component, assembly or other documented category. |
+| `category` | `TEXT` | Yes | Enum: `component`, `assembly`. | `component` | Classifies an item as an individual component or an assembly. |
 | `description` | `TEXT` | No | None. | Synthetic component description | Synthetic description only. |
 | `unit` | `TEXT` | No | Use a documented unit when set. | `mm` | Unit of measure. |
 | `owner_function` | `TEXT` | Yes | Must name a recognized review function or documented owning function. | `design` | Used for routing/context. |
@@ -128,7 +128,7 @@ Each field is listed with its logical type, nullability/required status, constra
 
 ### Relationship (original entity 6 of 14; refined by F-06)
 
-The logical Section 10.2 `source_type/id` and `target_type/id` references are implemented using typed nullable foreign-key columns so SQLite can enforce references. Exactly one source and one target column must be populated per row. Design-document links connect an `ItemRevision` to a `DocumentRevision` as required by F-06; process and quality document links also use document revisions. A base item or base document ID is not a substitute for a revision ID. `supplied_by` connects a supplier-specification `DocumentRevision` to a `Supplier`.
+The logical Section 10.2 `source_type/id` and `target_type/id` references are implemented using typed nullable foreign-key columns so SQLite can enforce references. Exactly one source and one target column must be populated per row. The selected `relationship_type` must also match those endpoint columns and the document prefix in the relationship rules below; foreign keys alone do not enforce this cross-column rule, so backend validation is required. Design-document links connect an `ItemRevision` to a `DocumentRevision` as required by F-06; process and quality document links also use document revisions. A base item or base document ID is not a substitute for a revision ID. `supplied_by` connects a supplier-specification `DocumentRevision` to a `Supplier`.
 
 | Field | Type | Required | Constraint | Example | Notes |
 | --- | --- | --- | --- | --- | --- |
@@ -137,7 +137,7 @@ The logical Section 10.2 `source_type/id` and `target_type/id` references are im
 | `source_document_revision_id` | `TEXT` | One source FK | FK to `DocumentRevision.document_revision_id`; mutually exclusive with source item revision. | `<supplier-specification document revision ID>` | Used for supplier specification to supplier links. |
 | `target_document_revision_id` | `TEXT` | One target FK | FK to `DocumentRevision.document_revision_id`; mutually exclusive with target supplier. | `CAD-HSG-001.B` | Target for document relationships. |
 | `target_supplier_id` | `TEXT` | One target FK | FK to `Supplier.supplier_id`; mutually exclusive with target document revision. | `VND-005` | Target for `supplied_by`. |
-| `relationship_type` | `TEXT` | Yes | Enum: `described_by`, `specified_by`, `manufactured_by`, `inspected_by`, `validated_by`, `instructed_by`, `purchased_per`, `certified_by`, `supplied_by`; endpoint columns and document ID prefix must match the selected type. | `described_by` | Canonical stored relationship name. |
+| `relationship_type` | `TEXT` | Yes | Enum: `described_by`, `specified_by`, `manufactured_by`, `inspected_by`, `validated_by`, `instructed_by`, `purchased_per`, `certified_by`, `supplied_by`; endpoint columns and document ID prefix must match the selected type. Enforce this cross-column rule in backend validation. | `described_by` | Canonical stored relationship name. |
 | `provenance` | `TEXT` | Yes | Enum: `stored`, `derived`, `rule`. | `stored` | Refinement of Section 10.2 `evidence_source`; tells how the edge was established. |
 
 ### Supplier (original entity 7 of 14)
@@ -171,16 +171,16 @@ The logical Section 10.2 `source_type/id` and `target_type/id` references are im
 | --- | --- | --- | --- | --- | --- |
 | `finding_id` | `TEXT` | Yes | PK; ImpactFinding ID format. | `<ImpactFinding ID>` | Stable finding ID. |
 | `ecr_id` | `TEXT` | Yes | FK to `ECR.ecr_id`. | `ECR-024` | Originating request. |
-| `target_record_type` | `TEXT` | Yes | Enum: `Item`, `ItemRevision`, `BOMLine`, `Document`, `DocumentRevision`, `Relationship`, `Supplier`, `ECR`, `ImpactFinding`, `ECO`, `WorkflowTask`, `Approval`, `UserRole`, `AuditEvent`, `ProductConfiguration`, `ConfigurationItem`, `SupplierPart`. | `DocumentRevision` | Type for the polymorphic target. |
-| `target_record_id` | `TEXT` | Yes | Must resolve to a row of `target_record_type`; enforce by service validation. | `CAD-HSG-001.B` | Exact PLM record ID. |
+| `target_record_type` | `TEXT` | Yes | Enum of registered entity types: `Item`, `ItemRevision`, `BOMLine`, `Document`, `DocumentRevision`, `Relationship`, `Supplier`, `ECR`, `ImpactFinding`, `ECO`, `WorkflowTask`, `Approval`, `UserRole`, `AuditEvent`, `ProductConfiguration`, `ConfigurationItem`, `SupplierPart`. Part of a polymorphic reference; not a database FK. | `DocumentRevision` | Type for the polymorphic target. |
+| `target_record_id` | `TEXT` | Yes | Must resolve to a row of `target_record_type`; validate both fields together in backend services. Not a database FK. | `CAD-HSG-001.B` | Exact PLM record ID. |
 | `link_basis` | `TEXT` | Yes | Enum: `direct`, `derived`, `conditional`. | `direct` | Relationship/evidence basis, independent from revision need. |
 | `revision_need` | `TEXT` | Yes | Enum: `confirmed`, `review_required`. | `review_required` | Whether a revision/update is known to be required. A direct link can be `review_required` (e.g. `PP-CAST-001`). |
 | `reviewer_function` | `TEXT` | Yes | Enum: `design`, `manufacturing`, `quality`, `procurement_supplier`. | `design` | Required accountable function. |
-| `relationship_path` | `JSON` | Yes | Ordered list of existing record IDs and relationship types, or an explicit missing-evidence explanation for conditional findings. | Ordered list of relationship steps | Explainability path. |
+| `relationship_path` | `JSON` | Yes | Ordered traversal steps, each containing `relationship_id`, `relationship_type`, `from_record_id`, and `to_record_id`; backend validation must resolve each referenced relationship and record. Keep this to graph topology, not copied record details or evidence citations. | Ordered list of relationship steps | Explainability path. JSON references are not database FKs. |
 | `rationale` | `TEXT` | Yes | Non-empty. | Linked design record requires review. | Concise reason for the finding. |
-| `evidence_refs` | `JSON` | Yes | List of existing record/document revision references and source locations; may be empty only for explicitly unverified hypotheses. | List of source references | Supporting evidence. |
+| `evidence_refs` | `JSON` | Yes | List of evidence citations, each identifying an existing source record/document revision and a locator (for example, page or section); backend validation must resolve referenced records. Do not duplicate the relationship traversal. May be empty only for explicitly unverified hypotheses. | List of source citations | Supporting evidence, distinct from graph path. JSON references are not database FKs. |
 | `evidence_status` | `TEXT` | Yes | Enum: `verified_structured_link`, `retrieved_document_evidence`, `rule_generated`, `unverified`. | `verified_structured_link` | Evidence quality. |
-| `reviewer_status` | `TEXT` | Yes | TODO: define review-disposition enum before workflow implementation; do not infer a state set here. | TODO: enum not defined | Review disposition is distinct from link basis and revision need. |
+| `reviewer_status` | `TEXT` | Yes | Enum: `pending`, `accepted`, `rejected`, `needs_rework`. | `pending` | Review disposition is distinct from link basis and revision need. |
 
 ### ECO (original entity 10 of 14)
 
@@ -201,8 +201,8 @@ The logical Section 10.2 `source_type/id` and `target_type/id` references are im
 | `task_id` | `TEXT` | Yes | PK; WorkflowTask ID format. | `<WorkflowTask ID>` | Stable task identifier. |
 | `eco_id` | `TEXT` | Yes | FK to `ECO.eco_id`. | `<ECO ID>` | Parent ECO. |
 | `function` | `TEXT` | Yes | Enum: `design`, `manufacturing`, `quality`, `procurement_supplier`, `coordination`. | `design` | Function responsible for the task. |
-| `assignee_role` | `TEXT` | Yes | Must resolve to a role represented in the role-permission policy. | `<authorized role ID>` | Role, not an LLM-suggested user identity. |
-| `status` | `TEXT` | Yes | TODO: define task-state enum before workflow implementation. | TODO: enum not defined | Keep separate from ECO status and Approval decision. |
+| `assignee_role` | `TEXT` | Yes | Must match a role in `docs/roles.md`; validate in backend services. The documentation-backed role catalog is not a database table, so this field has no database FK. | `<authorized role ID>` | Role, not an LLM-suggested user identity. |
+| `status` | `TEXT` | Yes | Enum: `pending`, `in_progress`, `completed`, `blocked`, `cancelled`. | `pending` | Task execution state; keep separate from ECO status and Approval decision. |
 | `due_date` | `DATE` | No | None. | `YYYY-MM-DD` | Optional target date. |
 
 ### Approval (original entity 12 of 14)
@@ -222,8 +222,7 @@ The logical Section 10.2 `source_type/id` and `target_type/id` references are im
 | Field | Type | Required | Constraint | Example | Notes |
 | --- | --- | --- | --- | --- | --- |
 | `user_id` | `TEXT` | Yes | PK; User ID format. | `u_req` | Week 1 prototype assigns one primary role per user. |
-| `role_id` | `TEXT` | Yes | Role ID format; valid role from `docs/roles.md`. | `<role ID>` | Role assignment. |
-| `permitted_actions` | `JSON` | Yes | Must be a subset of the action matrix in `docs/roles.md`; backend policy is authoritative. | JSON list of authorized actions | Never accept client- or prompt-supplied permissions. |
+| `role_id` | `TEXT` | Yes | Role ID format; must match a role in `docs/roles.md`. The role catalog is documentation-backed, not a database table, so validate in the backend; this field has no database FK. | `<role ID>` | Role assignment. Effective permissions come from the authoritative role policy. |
 
 ### AuditEvent (original entity 14 of 14)
 
@@ -232,12 +231,13 @@ The logical Section 10.2 `source_type/id` and `target_type/id` references are im
 | `event_id` | `TEXT` | Yes | PK; AuditEvent ID format. | `<AuditEvent ID>` | Stable audit identifier. |
 | `actor_id` | `TEXT` | Yes | FK to `UserRole.user_id`; system service has a registered service identity. | `u_coord` | Actor initiating the event. |
 | `action` | `TEXT` | Yes | Controlled action name from backend policy. | `submit_ecr` | Include attempted and denied state-changing actions. |
-| `entity_type` | `TEXT` | Yes | Enum: `Item`, `ItemRevision`, `BOMLine`, `Document`, `DocumentRevision`, `Relationship`, `Supplier`, `ECR`, `ImpactFinding`, `ECO`, `WorkflowTask`, `Approval`, `UserRole`, `AuditEvent`, `ProductConfiguration`, `ConfigurationItem`, `SupplierPart`. | `ECR` | Type for the polymorphic entity reference. |
-| `entity_id` | `TEXT` | Yes | Must resolve to `entity_type`; enforce by service validation. | `ECR-024` | Affected record. |
+| `entity_type` | `TEXT` | Yes | Enum of registered entity types: `Item`, `ItemRevision`, `BOMLine`, `Document`, `DocumentRevision`, `Relationship`, `Supplier`, `ECR`, `ImpactFinding`, `ECO`, `WorkflowTask`, `Approval`, `UserRole`, `AuditEvent`, `ProductConfiguration`, `ConfigurationItem`, `SupplierPart`. Part of a polymorphic reference; not a database FK. | `ECR` | Type for the polymorphic entity reference. |
+| `entity_id` | `TEXT` | Yes | Must resolve to a row of `entity_type`; validate both fields together in backend services. Not a database FK. | `ECR-024` | Affected record. |
 | `before_state` | `JSON` | No | Snapshot before mutation. | `{"status":"Draft"}` | Null for create attempts. |
 | `after_state` | `JSON` | No | Snapshot after mutation. | `{"status":"Submitted"}` | Null for denied actions. |
 | `timestamp` | `DATETIME` | Yes | UTC. | `2026-12-12T00:00:00Z` | Append-only event time. |
-| `correlation_id` | `TEXT` | Yes | ECR or workflow correlation ID; must resolve. | `ECR-024` | Connect related events. |
+| `correlation_type` | `TEXT` | Yes | Enum: `ECR`, `ECO`, `WorkflowTask`; identifies the target entity for `correlation_id`. Part of a polymorphic reference; not a database FK. | `ECR` | Use the top-level request or workflow record that groups the related events. |
+| `correlation_id` | `TEXT` | Yes | Must resolve to a row of `correlation_type`; validate the pair in backend services. Not a database FK. | `ECR-024` | Connect related events to their request or workflow. |
 
 ### ProductConfiguration (addition for F-04)
 
@@ -287,7 +287,7 @@ Membership must be consistent with the configuration root's effective BOM expans
 
 ### Relationship types and provenance
 
-BOM structure lives only in `BOMLine`; it is never stored as a `Relationship`. All other relationship types are enumerated, use lowercase `snake_case`, and have the following endpoint and document-prefix constraints. The item/document relationships require an item-revision source and a document-revision target. The `supplied_by` relationship requires a supplier-specification document-revision source and a supplier target.
+BOM structure lives only in `BOMLine`; it is never stored as a `Relationship`. All other relationship types are enumerated, use lowercase `snake_case`, and have the following endpoint and document-prefix constraints. These combinations are cross-column constraints and must be validated by backend services in addition to the endpoint foreign keys. The item/document relationships require only `source_item_revision_id` and `target_document_revision_id`; `supplied_by` requires only `source_document_revision_id` and `target_supplier_id`.
 
 | `relationship_type` | Source | Target | Required document/supplier prefix | Meaning |
 | --- | --- | --- | --- | --- |
@@ -303,13 +303,27 @@ BOM structure lives only in `BOMLine`; it is never stored as a `Relationship`. A
 
 `provenance` is an enumerated value: `stored` (explicit record), `derived` (deterministic traversal), or `rule` (documented rule-generated recommendation). A stored edge is not automatically a confirmed revision need; F-10 fields remain independent.
 
+### Drawing-link validation
+
+For an assessment date, validate each `described_by` relationship whose target document has the `DRW` prefix against the source item's effective released revision:
+
+- Resolve the item's `ItemRevision` records and determine the `Released` revision effective on the assessment date using inclusive-start/exclusive-end effectivity. If the relationship's source revision is not that revision, flag a stale item-revision-to-drawing link. This detects a released drawing linked to an earlier item revision (D-03); it does not require adding a new entity.
+- If there is no unique effective `Released` item revision, report the lifecycle/effectivity inconsistency and mark the link check indeterminate rather than selecting a revision arbitrarily.
+- Flag a target drawing revision with lifecycle state `Superseded` or `Obsolete` as stale. An `InWork` or `InReview` drawing is not a released drawing and must not be reported as current released evidence.
+
+TODO: The schema does not record drawing-revision effectivity or an explicit current-drawing marker. Do not infer the current drawing revision from revision-code ordering or `issue_date`; define that rule before adding checks that claim a different `Released` drawing revision is newer/current.
+
 ### ECR, ECO and permissions
 
 - ECR statuses: `Draft`, `Submitted`, `NeedsClarification`, `InAnalysis`, `Rejected`, `ConvertedToECO`.
 - ECO statuses: `Draft`, `InReview`, `ReworkRequested`, `Approved`, `Rejected`, `Implemented`, `Closed`.
+- Item categories are `component` and `assembly`.
+- WorkflowTask statuses are `pending` (not started), `in_progress` (work started), `completed` (task work finished), `blocked` (cannot proceed), and `cancelled` (no longer required). Recording a task as `completed` does not itself approve an ECO; human decisions remain in `Approval`.
+- ImpactFinding reviewer statuses are `pending` (awaiting review), `accepted` (finding accepted), `rejected` (finding not accepted), and `needs_rework` (more evidence or analysis is required). This is a finding-level disposition, not an ECO status or an Approval decision.
 - Only transitions listed in `docs/process_map.md` are allowed; unlisted transitions are forbidden.
 - Only authorized human reviewers can approve/reject/request rework. ECO approval requires every applicable functional approval and cleared blocking validations, per `docs/decisions.md` ADR-001. The coordinator cannot substitute for a functional reviewer; the AI has no approval authority.
 - Unknown IDs are rejected or routed to clarification; never fuzzy-match or create identifiers. Authorization and state changes are checked in backend services, not prompts or UI.
+- `UserRole.role_id` and `WorkflowTask.assignee_role` resolve against the static policy in `docs/roles.md`; backend services validate them because the role catalog is not a database entity. Effective permitted actions are derived from that policy, not duplicated on `UserRole`.
 - Required functions are `design`, `manufacturing`, `quality`, and `procurement_supplier`; coordination is workflow administration, not a functional technical approval.
 
 ### Impact labels and evaluation

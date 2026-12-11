@@ -36,6 +36,40 @@ Effectivity is date-based only, with inclusive start dates and exclusive end dat
 
 Date-based queries have consistent boundary behavior, and BOM structure effectivity remains distinct from revision effectivity. Validation must detect overlapping effective `Released` revisions for an item. Lifecycle changes that are not listed are rejected unless a future decision explicitly permits them.
 
+## ADR-003: Isolate Structural Defect Fixtures
+
+- Status: Accepted
+- Date: 2026-12-12
+
+### Context
+
+F-08 identifies a conflict between keeping the primary demonstration path valid and exercising structural validation failures such as missing BOM children and cycles. Putting intentionally defective records in the clean dataset would cause ordinary analysis and readiness checks to fail.
+
+### Decision
+
+Keep structural validation defects in a separate fixture rooted at `GEARBOX-ASSY-900`. Load the fixture only when the explicit `--with-defects` option is selected. The clean seed and default application path must not include defect-fixture records.
+
+### Consequences
+
+The clean demonstration remains suitable for normal change analysis, while defect cases remain reproducible for validation. Fixture loading and tests must be opt-in and must not mutate or contaminate clean-seed data.
+
+## ADR-004: Enforce Foreign Keys Except During Defect Overlay Import
+
+- Status: Accepted
+- Date: 2026-12-12
+
+### Context
+
+F-09 requires normal application data to reject invalid references, while the isolated structural defect fixture needs to represent broken references for validator testing. Disabling constraints globally would undermine data integrity and make invalid records indistinguishable from deliberate fixtures.
+
+### Decision
+
+Keep SQLite foreign-key enforcement enabled on normal application connections. The defect overlay loader is the only exception: it may disable foreign-key enforcement on its own dedicated connection while importing the opt-in defect fixture, and that connection must not be used as a normal application connection. Do not weaken constraints on the default seed or application path.
+
+### Consequences
+
+Normal reads and writes retain database-level referential-integrity checks. Defect tests can load intentionally invalid references without changing application-wide settings; the exception must remain confined to the overlay import path.
+
 ## ADR-005: Add ProductConfiguration
 
 - Status: Accepted
