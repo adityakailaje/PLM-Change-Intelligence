@@ -13,8 +13,8 @@
 ## Slipped
 
 - The four-hour Day 7 estimate did not include reconciling all earlier schema, seed, and fixture decisions; that integration took additional iteration.
-- Fresh-clone verification and release tagging are kept separate from local test evidence because a clone only proves the committed snapshot. Complete those after the reviewed changes are committed.
-- Swagger and health screenshots are captured locally; refresh them against the committed snapshot before pushing the Week 1 tag.
+- Fresh-clone quickstart and full-suite verification passed from commit `1a6d66d` under Python 3.14.7; release tagging is kept separate from that verification.
+- Swagger and health screenshots were captured from the Week 1 API implementation; the later committed change only updated quickstart commands.
 
 ## Surprises
 
@@ -34,7 +34,7 @@
 
 | Item | Status |
 | --- | --- |
-| Fresh clone and quickstart | Pending committed-snapshot verification |
+| Fresh clone and quickstart | Passed on commit `1a6d66d` with Python 3.14.7 |
 | Full pytest suite and Ruff | Passed locally |
 | Process map and ECR/ECO state machines | Present |
 | Role-permission matrix including `u_viewer` | Present |
@@ -44,6 +44,6 @@
 | Defect overlay and nine-entry manifest | Passed overlay/manifest integrity tests |
 | Expected impacts for all three scenarios | Authored; human review/freeze pending |
 | Adapter and six API endpoints | Passed focused tests |
-| Screenshots under `docs/evidence/week1/` | Captured locally; refresh on committed snapshot |
+| Screenshots under `docs/evidence/week1/` | Captured; API source unchanged since capture |
 | AI usage log | Updated |
 | `v0.1-week1` tag and push | Pending committed-snapshot verification |
