@@ -146,6 +146,8 @@ Design and other document links retain revision-specific traceability, while BOM
 
 The Week 2 plan assigns ADR-006 through ADR-010 to new decisions, but the committed Week 1 decision log already uses ADR-006 through ADR-008 for configuration membership, supplier-part records and revision-level relationships. This log is append-only, so those accepted decisions keep their IDs. The Day 8 snapshot and determinism decisions are ADR-009 and ADR-010; subsequent Week 2 decisions must use the next unused IDs rather than duplicate or rewrite records. Day 10 impact classification and label errata are therefore recorded as ADR-011 and ADR-012.
 
+The Day 11 plan asks for ADR-009 on validation severity and scoped readiness, but ADR-009 is already accepted above. To preserve the append-only decision history, the Day 11 validation decision is recorded as ADR-013.
+
 ## ADR-009: Build the Dependency Graph from a PLM Snapshot
 
 - Status: Accepted
@@ -221,6 +223,25 @@ The untuned baseline misses `SUP-CAST-001` on ECR-024 and `SPEC-MAT-STL-002` on 
 ### Post-run owner review (2026-12-12)
 
 The detailed classification is recorded in `docs/evidence/week2/impact_error_analysis.md`. The review identified two ECR-037 BOM-parent `link_basis` labels that contradicted the documented definition of `derived`; a dated erratum corrects those two values, preserves the original label, and reports original and corrected scores separately. The review also records one engine bug (unconstrained work-instruction candidate selection) and the remaining policy-scope/routing gaps. No policy rules or ECR-038 holdout labels were changed.
+
+## ADR-013: Assign Validation Severity and Scope Readiness to the ECO
+
+- Status: Accepted
+- Date: 2026-12-12
+
+### Context
+
+Static validation can find structural or lifecycle issues anywhere in a PLM snapshot, while an ECO changes only a scoped target and affected-record package. Treating every snapshot issue as a blocker would allow an unrelated defect to prevent review of an otherwise separate change. Conversely, silently ignoring an issue that intersects the change scope would undermine controlled approval.
+
+### Decision
+
+Validation rules have stable IDs and configured severities. `BLOCK` issues prevent readiness only when their record set intersects the target or explicitly scoped affected-record package for that ECO. `WARN` issues remain visible for review but do not alone prevent readiness; `INFO` is informational. Severity overrides are rule-level configuration, not record-specific exceptions. Authorization denials are runtime rejections, not static validation findings. The static rule runner evaluates the supplied snapshot; readiness scoping is applied separately to the ECO.
+
+The Day 11 plan labels this decision ADR-009, but that ID is already assigned to the accepted graph-snapshot decision. This decision therefore uses ADR-013 and does not rewrite or duplicate ADR-009.
+
+### Consequences
+
+The validation report can expose all snapshot issues while readiness remains correctly scoped to one change. The future readiness service must use explicit target/affected records and must not hide unrelated diagnostics or whitelist fixture IDs. Rule severities and lifecycle state sets are reviewable configuration and must be covered by tests.
 
 ## Record template
 

@@ -1,0 +1,19 @@
+rules:
+  BOM-MISSING-CHILD:
+    enabled: true
+  BOM-QTY-INVALID:
+    enabled: true
+  BOM-DUPLICATE:
+    enabled: true
+  BOM-CYCLE:
+    enabled: true
+  REF-DANGLING:
+    enabled: true
+lifecycle_sets:
+  active_parent_states:
+    - Released
+  obsolete_child_states:
+    - Obsolete
+  unreleased_child_states:
+    - InWork
+    - InReview
