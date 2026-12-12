@@ -2,13 +2,14 @@
 
 The main path follows the ten stages in problem statement Section 6.1. Clarification and review outcomes are shown as branches around those stages.
 
+```mermaid
 flowchart TD
     S1["1. Raise ECR<br/>Requester describes change, affected part if known, reason, proposed value and effectivity"]
     S2["2. Intake validation<br/>Extract fields; check completeness and resolve item"]
     C["Clarify request<br/>Requester supplies missing or corrected information"]
     S3["3. Retrieve current product context<br/>Item revision, BOM, where-used and linked records"]
-    S4["4. Analyse dependencies<br/>Classify direct, derived and conditional impacts"]
-    S5["5. Collect evidence<br/>Record document IDs, revisions and source locations"]
+    S4["4. Analyse dependencies<br/>Deterministically classify direct, derived and conditional impact findings"]
+    S5["5. Collect evidence<br/>Record all graph paths, relationship / BOM / supplier-part references and rule IDs"]
     S6["6. Validate<br/>Check BOM, revisions, lifecycle, effectivity and permissions"]
     S7["7. Prepare ECO<br/>Draft affected records, tasks, risks, questions and evidence"]
     S8["8. Human review<br/>Pause and persist workflow until an authorized reviewer decides"]
@@ -31,7 +32,7 @@ flowchart TD
     S9 --> S10
     D -->|Rework| S7
     D -->|Reject| R
-'''
+```
 
 
 

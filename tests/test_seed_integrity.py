@@ -221,7 +221,12 @@ def test_expected_impact_record_ids_resolve_in_clean_seed(sqlite_engine) -> None
     seed_database(database_engine=sqlite_engine)
     with sqlite_engine.connect() as connection:
         paths = sorted(EXPECTED_IMPACTS_DIR.glob("*.json"))
-        assert {path.stem for path in paths} == {"ECR-024", "ECR-031", "ECR-037"}
+        assert {path.stem for path in paths} == {
+            "ECR-024",
+            "ECR-031",
+            "ECR-037",
+            "ECR-038",
+        }
         for path in paths:
             payload = json.loads(path.read_text(encoding="utf-8"))
             assert payload["ecr_id"] == path.stem

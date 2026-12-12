@@ -114,7 +114,7 @@ class EvidenceStatus(str, enum.Enum):
     VERIFIED_STRUCTURED_LINK = "verified_structured_link"
     RETRIEVED_DOCUMENT_EVIDENCE = "retrieved_document_evidence"
     RULE_GENERATED = "rule_generated"
-    UNVERIFIED = "unverified"
+    UNVERIFIED_HYPOTHESIS = "unverified_hypothesis"
 
 
 class ReviewerStatus(str, enum.Enum):
@@ -476,7 +476,11 @@ class ECR(Base):
 class ImpactFinding(Base):
     __tablename__ = "impact_finding"
     __table_args__ = (
-        _id_check("finding_id", r"^IF-[0-9]{3}$", "ck_impact_finding_id_format"),
+        _id_check(
+            "finding_id",
+            r"^ECR-[0-9]{3}-F[0-9]{3}$",
+            "ck_impact_finding_id_format",
+        ),
         _non_empty_check("rationale", "ck_impact_finding_rationale_non_empty"),
     )
 

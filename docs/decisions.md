@@ -144,7 +144,7 @@ Design and other document links retain revision-specific traceability, while BOM
 
 ## Week 2 ADR Numbering Note
 
-The Week 2 plan assigns ADR-006 through ADR-010 to new decisions, but the committed Week 1 decision log already uses ADR-006 through ADR-008 for configuration membership, supplier-part records and revision-level relationships. This log is append-only, so those accepted decisions keep their IDs. The Day 8 snapshot and determinism decisions are ADR-009 and ADR-010; subsequent Week 2 decisions must use the next unused IDs rather than duplicate or rewrite records.
+The Week 2 plan assigns ADR-006 through ADR-010 to new decisions, but the committed Week 1 decision log already uses ADR-006 through ADR-008 for configuration membership, supplier-part records and revision-level relationships. This log is append-only, so those accepted decisions keep their IDs. The Day 8 snapshot and determinism decisions are ADR-009 and ADR-010; subsequent Week 2 decisions must use the next unused IDs rather than duplicate or rewrite records. Day 10 impact classification and label errata are therefore recorded as ADR-011 and ADR-012.
 
 ## ADR-009: Build the Dependency Graph from a PLM Snapshot
 
@@ -179,6 +179,44 @@ Sort source rows by primary key, use canonical JSON with sorted keys for the SHA
 ### Consequences
 
 The same stored rows yield a stable snapshot hash and sorted graph representation. Row identity is retained even when multiple BOM lines share endpoints. Date-specific graph behavior remains an explicit input to later traversal and policy logic.
+
+## ADR-011: Classify Impact Findings Deterministically
+
+- Status: Accepted
+- Date: 2026-12-12
+
+### Context
+
+Impact reports must be reproducible and reviewable before an LLM is introduced. Record selection, classification, evidence paths, reviewer routing and revision need must therefore be explicit and testable.
+
+### Decision
+
+Classify a finding as `direct` for one stored relationship or supplier-part lookup, `derived` for deterministic graph or relationship-chain consequences, and `conditional` when a policy or absence rule raises an engineering question. Merge to one finding per target record, retain every distinct path and evidence reference, and apply precedence `direct > derived > conditional`. Findings contain no acceptability or pass/fail verdict.
+
+### Consequences
+
+The policy matrix is versioned separately from engine code and hashed into each report. Reviewers receive deterministic candidates and evidence, while technical adequacy and authorization remain outside impact analysis.
+
+## ADR-012: Freeze Labels and Track Errata
+
+- Status: Accepted
+- Date: 2026-12-12
+
+### Context
+
+Impact metrics are meaningful only when the expected findings are independent of policy tuning and corrections remain auditable.
+
+### Decision
+
+Label the ECR-038 holdout before writing the impact policy. Treat scenario labels as frozen; change a label only through a dated entry in `docs/label_errata.md` that records the reason and before/after values. Report metrics against the original labels and, when errata exist, against the corrected labels separately.
+
+### Consequences
+
+The holdout measures whether policy generalizes beyond the three primary scenarios. Scoring scripts may read labels, but application code must not. Label disagreements are reported as metrics and investigated rather than silently tuned away.
+
+### Day 10 raw comparison
+
+The untuned baseline misses `SUP-CAST-001` on ECR-024 and `SPEC-MAT-STL-002` on ECR-031 because neither is reached by a stored dependency or the current general rules. The policy produces extra where-used findings for ECR-031 and ECR-038, and its supplier-change parent classifications and reviewer routes disagree with parts of the ECR-037 labels. The supplier-change absence rule also flags the changed bearing as a conditional design review. These are policy/label questions for later error analysis; no labels or policy rules were changed to improve today's scores.
 
 ## Record template
 

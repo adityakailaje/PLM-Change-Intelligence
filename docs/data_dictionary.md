@@ -52,7 +52,7 @@ IDs are stable, uppercase and opaque; never derive identity from a name or silen
 | Supplier | `^VND-\d{3}$` | Supplier organizations use `VND-`, e.g. `VND-001`. |
 | ECR | `^ECR-\d{3}$` | Primary and planned scenario request IDs. |
 | ECO | `^ECO-\d{3}$` | Change-order record. |
-| ImpactFinding | `^IF-\d{3}$` | Impact-finding record. |
+| ImpactFinding | `^ECR-\d{3}-F\d{3}$` | Stable finding ID scoped to its ECR, e.g. `ECR-024-F001`. |
 | WorkflowTask | `^TASK-\d{3}$` | ECO task record. |
 | Approval | `^APR-\d{3}$` | Human decision record. |
 | AuditEvent | `^AUD-\d{3}$` | Audit record. |
@@ -169,7 +169,7 @@ The logical Section 10.2 `source_type/id` and `target_type/id` references are im
 
 | Field | Type | Required | Constraint | Example | Notes |
 | --- | --- | --- | --- | --- | --- |
-| `finding_id` | `TEXT` | Yes | PK; ImpactFinding ID format. | `<ImpactFinding ID>` | Stable finding ID. |
+| `finding_id` | `TEXT` | Yes | PK; `^ECR-\d{3}-F\d{3}$`. | `ECR-024-F001` | Stable finding ID scoped to its originating ECR. |
 | `ecr_id` | `TEXT` | Yes | FK to `ECR.ecr_id`. | `ECR-024` | Originating request. |
 | `target_record_type` | `TEXT` | Yes | Enum of registered entity types: `Item`, `ItemRevision`, `BOMLine`, `Document`, `DocumentRevision`, `Relationship`, `Supplier`, `ECR`, `ImpactFinding`, `ECO`, `WorkflowTask`, `Approval`, `UserRole`, `AuditEvent`, `ProductConfiguration`, `ConfigurationItem`, `SupplierPart`. Part of a polymorphic reference; not a database FK. | `DocumentRevision` | Type for the polymorphic target. |
 | `target_record_id` | `TEXT` | Yes | Must resolve to a row of `target_record_type`; validate both fields together in backend services. Not a database FK. | `CAD-HSG-001.B` | Exact PLM record ID. |
@@ -178,8 +178,8 @@ The logical Section 10.2 `source_type/id` and `target_type/id` references are im
 | `reviewer_function` | `TEXT` | Yes | Enum: `design`, `manufacturing`, `quality`, `procurement_supplier`. | `design` | Required accountable function. |
 | `relationship_path` | `JSON` | Yes | Ordered traversal steps, each containing `relationship_id`, `relationship_type`, `from_record_id`, and `to_record_id`; backend validation must resolve each referenced relationship and record. Keep this to graph topology, not copied record details or evidence citations. | Ordered list of relationship steps | Explainability path. JSON references are not database FKs. |
 | `rationale` | `TEXT` | Yes | Non-empty. | Linked design record requires review. | Concise reason for the finding. |
-| `evidence_refs` | `JSON` | Yes | List of evidence citations, each identifying an existing source record/document revision and a locator (for example, page or section); backend validation must resolve referenced records. Do not duplicate the relationship traversal. May be empty only for explicitly unverified hypotheses. | List of source citations | Supporting evidence, distinct from graph path. JSON references are not database FKs. |
-| `evidence_status` | `TEXT` | Yes | Enum: `verified_structured_link`, `retrieved_document_evidence`, `rule_generated`, `unverified`. | `verified_structured_link` | Evidence quality. |
+| `evidence_refs` | `JSON` | Yes | List of evidence citations, each identifying a source record or a composite supplier-part key. Do not duplicate the relationship traversal. May be empty for rule-generated conditional findings or unverified hypotheses; rule-generated findings identify their policy rule separately. | `["REL-001"]` | Supporting evidence, distinct from graph path. JSON references are not database FKs. |
+| `evidence_status` | `TEXT` | Yes | Enum: `verified_structured_link`, `rule_generated`, `retrieved_document_evidence`, `unverified_hypothesis`. | `verified_structured_link` | Evidence quality; hypothesis status does not establish a stored dependency. |
 | `reviewer_status` | `TEXT` | Yes | Enum: `pending`, `accepted`, `rejected`, `needs_rework`. | `pending` | Review disposition is distinct from link basis and revision need. |
 
 ### ECO (original entity 10 of 14)

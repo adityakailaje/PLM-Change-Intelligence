@@ -1,0 +1,35 @@
+"""Shared clean-seed graph setup for impact command-line tools."""
+
+from __future__ import annotations
+
+from collections.abc import Iterator
+from contextlib import contextmanager
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+import networkx as nx
+from sqlalchemy.orm import sessionmaker
+
+from app.database.connection import create_sqlite_engine
+from app.database.seed import seed_database
+from app.graph_engine.builder import build_graph
+from app.plm.mock_adapter import MockPLMAdapter
+from app.schemas.snapshot import PLMSnapshot
+
+
+@contextmanager
+def clean_seed_graph() -> Iterator[tuple[PLMSnapshot, nx.MultiDiGraph]]:
+    """Build the clean snapshot and graph using a temporary SQLite database."""
+    with TemporaryDirectory(prefix="ecia-impact-") as directory:
+        database_path = Path(directory) / "clean.db"
+        seed_database(database_path=database_path)
+        engine = create_sqlite_engine(database_path)
+        try:
+            adapter = MockPLMAdapter(
+                sessionmaker(bind=engine, expire_on_commit=False)
+            )
+            snapshot = adapter.get_snapshot()
+            graph, _ = build_graph(snapshot)
+            yield snapshot, graph
+        finally:
+            engine.dispose()

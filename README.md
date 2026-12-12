@@ -53,6 +53,17 @@ Use `python -m app.database.seed --with-defects` only when testing the isolated 
 
 For isolated databases, pass `--database-path path-to-your-sqlite-file` to `python -m app.database.init_db` and `python -m app.database.seed`; the seed command also accepts `--with-defects`. Alternatively, set `ECIA_DB_PATH` before running the commands to change the default database location.
 
+### Deterministic impact analysis
+
+Run an impact report for a documented ECR scenario against the clean synthetic seed, or generate the raw scorecard for all frozen expected-impact labels:
+
+```powershell
+python -m scripts.run_scenario ECR-024
+python -m scripts.score_impacts
+```
+
+Impact policy is loaded from `data/config/impact_policy.yaml`. The application engine does not read expected-impact labels; only the scoring script reads `data/change_scenarios/expected_impacts/`.
+
 ## API
 
 - `GET /health`

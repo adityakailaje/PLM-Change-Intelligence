@@ -14,11 +14,19 @@ from app.database.models import (
     Document,
     DocumentRevision,
     DocumentType,
+    EntityType,
+    EvidenceStatus,
+    ImpactFinding,
     Item,
     ItemCategory,
     ItemRevision,
     LifecycleState,
+    LinkBasis,
+    ReviewerStatus,
+    ReviewFunction,
+    RevisionNeed,
 )
+from app.database.seed import seed_database
 from app.schemas.plm import BOMLineOut, ItemOut
 
 
@@ -218,6 +226,33 @@ def test_document_type_must_match_document_id_prefix(session: Session) -> None:
     )
     with pytest.raises(IntegrityError):
         session.commit()
+
+
+def test_impact_finding_id_is_ecr_scoped_in_database(tmp_path) -> None:
+    engine = create_sqlite_engine(tmp_path / "impact-finding.db")
+    seed_database(database_engine=engine)
+    try:
+        with Session(engine) as db:
+            finding_fields = {
+                "ecr_id": "ECR-024",
+                "target_record_type": EntityType.DOCUMENT_REVISION,
+                "target_record_id": "CAD-HSG-001.B",
+                "link_basis": LinkBasis.DIRECT,
+                "revision_need": RevisionNeed.CONFIRMED,
+                "reviewer_function": ReviewFunction.DESIGN,
+                "relationship_path": [],
+                "rationale": "The controlled CAD record requires review.",
+                "evidence_refs": [],
+                "evidence_status": EvidenceStatus.VERIFIED_STRUCTURED_LINK,
+                "reviewer_status": ReviewerStatus.PENDING,
+            }
+            db.add(ImpactFinding(finding_id="ECR-024-F001", **finding_fields))
+            db.commit()
+            db.add(ImpactFinding(finding_id="IF-001", **finding_fields))
+            with pytest.raises(IntegrityError):
+                db.commit()
+    finally:
+        engine.dispose()
 
 
 def test_item_read_model_rejects_malformed_id() -> None:
