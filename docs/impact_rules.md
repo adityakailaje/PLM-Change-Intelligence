@@ -32,4 +32,27 @@ The policy in `data/config/impact_policy.yaml` is the explicit v1 choice for the
 - Where-used parents and configuration roots are derived, not direct. Stored document chains can extend impacts to a supplier. Work-instruction and missing-interchangeability candidates remain conditional because no stored relation proves them.
 - No name-based or fuzzy matching is used to infer a missing link. Unlinked candidate documents require explicit evidence or human review.
 
-These are the v1 policy choices, not independently validated engineering conclusions. The raw mismatch decisions are recorded in `docs/evidence/week2/impact_error_analysis.md`. The raw policy is intentionally unchanged after scoring; later policy changes must be versioned and rescored separately.
+These are policy choices, not independently validated engineering conclusions. The raw mismatch decisions are recorded in `docs/evidence/week2/impact_error_analysis.md`. ADR-014 records the narrowly scoped, post-baseline changes and requires the raw baseline to remain reproducible; future policy changes must be versioned and rescored separately.
+
+## Week 2 scoring review
+
+Following the raw scorecard, the checked-in policy was revised for two
+training scenarios while leaving holdout ECR-038 untouched:
+
+- Material changes do not expand to where-used parents/configuration roots;
+  ECR-031's expected package is its directly linked design, specification,
+  process, inspection and supplier records. This removes the five structural
+  false positives recorded in `docs/week2_results.md`.
+- Material-change policy omits the work-instruction candidate rule because
+  ECR-031 does not call for an assembly-instruction review. Supplier-change
+  policy retains its conditional work-instruction candidate for ECR-037.
+- Supplier-change where-used item-revision ancestors route to design;
+  configuration nodes remain procurement/supplier review.
+- The missing-interchangeability absence rule no longer emits the changed
+  bearing revision itself as an impact record. The conditional work-instruction
+  candidate remains visible as a separate review candidate.
+
+These changes are policy choices based on the three policy-review scenarios,
+not independent proof of engineering correctness. `impact_scorecard_raw.md`
+retains the pre-review baseline, `impact_scorecard_final.md` reports the
+current policy, and ECR-038 remains the holdout.

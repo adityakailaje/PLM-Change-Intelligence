@@ -1,6 +1,6 @@
 # Raw Impact Scorecard
 
-These scores use the original labels without policy tuning. Record IDs are normalized to their base IDs. `n/a` means the ratio denominator is zero, not perfect performance.
+These scores use the original labels and configured policy. Record IDs are normalized to their base IDs. `n/a` means the ratio denominator is zero, not perfect performance.
 
 - Analysis date: `2026-06-01`
 - Label set: `original`

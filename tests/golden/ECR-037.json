@@ -1,0 +1,596 @@
+{
+  "as_of": "2026-06-01",
+  "findings": [
+    {
+      "ecr_id": "ECR-037",
+      "evidence_refs": [
+        "REL-016"
+      ],
+      "evidence_status": "verified_structured_link",
+      "finding_id": "ECR-037-F001",
+      "link_basis": "direct",
+      "narrative": null,
+      "paths": [
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "BEARING-001.C"
+          },
+          {
+            "edge_key": "REL-016",
+            "etype": "certified_by",
+            "node": "CERT-BRG-001.A"
+          }
+        ]
+      ],
+      "policy_rule": null,
+      "rationale": "Verify that the linked certificate CERT-BRG-001.A remains applicable to the proposed source.",
+      "reviewer_function": "quality",
+      "reviewer_status": "pending",
+      "revision_need": "review_required",
+      "target_id": "CERT-BRG-001.A",
+      "target_kind": "document_revision"
+    },
+    {
+      "ecr_id": "ECR-037",
+      "evidence_refs": [
+        "BOM-005",
+        "BOM-009",
+        "BOM-012",
+        "BOM-013",
+        "TOP:CFG-HD-001"
+      ],
+      "evidence_status": "verified_structured_link",
+      "finding_id": "ECR-037-F002",
+      "link_basis": "derived",
+      "narrative": null,
+      "paths": [
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "BEARING-001.C"
+          },
+          {
+            "edge_key": "BOM-005",
+            "etype": "contains",
+            "node": "SA-INSHAFT-001.A"
+          },
+          {
+            "edge_key": "BOM-012",
+            "etype": "contains",
+            "node": "GEARBOX-ASSY-002.A"
+          },
+          {
+            "edge_key": "TOP:CFG-HD-001",
+            "etype": "has_top_item",
+            "node": "CFG-HD-001"
+          }
+        ],
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "BEARING-001.C"
+          },
+          {
+            "edge_key": "BOM-009",
+            "etype": "contains",
+            "node": "SA-OUTSHAFT-001.A"
+          },
+          {
+            "edge_key": "BOM-013",
+            "etype": "contains",
+            "node": "GEARBOX-ASSY-002.A"
+          },
+          {
+            "edge_key": "TOP:CFG-HD-001",
+            "etype": "has_top_item",
+            "node": "CFG-HD-001"
+          }
+        ]
+      ],
+      "policy_rule": null,
+      "rationale": "Assess CFG-HD-001 because it contains or configures the item whose supplier is changing.",
+      "reviewer_function": "procurement_supplier",
+      "reviewer_status": "pending",
+      "revision_need": "review_required",
+      "target_id": "CFG-HD-001",
+      "target_kind": "configuration"
+    },
+    {
+      "ecr_id": "ECR-037",
+      "evidence_refs": [
+        "BOM-002",
+        "BOM-005",
+        "BOM-006",
+        "BOM-009",
+        "TOP:CFG-STD-001"
+      ],
+      "evidence_status": "verified_structured_link",
+      "finding_id": "ECR-037-F003",
+      "link_basis": "derived",
+      "narrative": null,
+      "paths": [
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "BEARING-001.C"
+          },
+          {
+            "edge_key": "BOM-005",
+            "etype": "contains",
+            "node": "SA-INSHAFT-001.A"
+          },
+          {
+            "edge_key": "BOM-002",
+            "etype": "contains",
+            "node": "GEARBOX-ASSY-001.C"
+          },
+          {
+            "edge_key": "TOP:CFG-STD-001",
+            "etype": "has_top_item",
+            "node": "CFG-STD-001"
+          }
+        ],
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "BEARING-001.C"
+          },
+          {
+            "edge_key": "BOM-009",
+            "etype": "contains",
+            "node": "SA-OUTSHAFT-001.A"
+          },
+          {
+            "edge_key": "BOM-006",
+            "etype": "contains",
+            "node": "GEARBOX-ASSY-001.C"
+          },
+          {
+            "edge_key": "TOP:CFG-STD-001",
+            "etype": "has_top_item",
+            "node": "CFG-STD-001"
+          }
+        ]
+      ],
+      "policy_rule": null,
+      "rationale": "Assess CFG-STD-001 because it contains or configures the item whose supplier is changing.",
+      "reviewer_function": "procurement_supplier",
+      "reviewer_status": "pending",
+      "revision_need": "review_required",
+      "target_id": "CFG-STD-001",
+      "target_kind": "configuration"
+    },
+    {
+      "ecr_id": "ECR-037",
+      "evidence_refs": [
+        "BOM-002",
+        "BOM-005",
+        "BOM-006",
+        "BOM-009"
+      ],
+      "evidence_status": "verified_structured_link",
+      "finding_id": "ECR-037-F004",
+      "link_basis": "derived",
+      "narrative": null,
+      "paths": [
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "BEARING-001.C"
+          },
+          {
+            "edge_key": "BOM-005",
+            "etype": "contains",
+            "node": "SA-INSHAFT-001.A"
+          },
+          {
+            "edge_key": "BOM-002",
+            "etype": "contains",
+            "node": "GEARBOX-ASSY-001.C"
+          }
+        ],
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "BEARING-001.C"
+          },
+          {
+            "edge_key": "BOM-009",
+            "etype": "contains",
+            "node": "SA-OUTSHAFT-001.A"
+          },
+          {
+            "edge_key": "BOM-006",
+            "etype": "contains",
+            "node": "GEARBOX-ASSY-001.C"
+          }
+        ]
+      ],
+      "policy_rule": null,
+      "rationale": "Assess GEARBOX-ASSY-001.C because it contains or configures the item whose supplier is changing.",
+      "reviewer_function": "design",
+      "reviewer_status": "pending",
+      "revision_need": "review_required",
+      "target_id": "GEARBOX-ASSY-001.C",
+      "target_kind": "item_revision"
+    },
+    {
+      "ecr_id": "ECR-037",
+      "evidence_refs": [
+        "BOM-005",
+        "BOM-009",
+        "BOM-012",
+        "BOM-013"
+      ],
+      "evidence_status": "verified_structured_link",
+      "finding_id": "ECR-037-F005",
+      "link_basis": "derived",
+      "narrative": null,
+      "paths": [
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "BEARING-001.C"
+          },
+          {
+            "edge_key": "BOM-005",
+            "etype": "contains",
+            "node": "SA-INSHAFT-001.A"
+          },
+          {
+            "edge_key": "BOM-012",
+            "etype": "contains",
+            "node": "GEARBOX-ASSY-002.A"
+          }
+        ],
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "BEARING-001.C"
+          },
+          {
+            "edge_key": "BOM-009",
+            "etype": "contains",
+            "node": "SA-OUTSHAFT-001.A"
+          },
+          {
+            "edge_key": "BOM-013",
+            "etype": "contains",
+            "node": "GEARBOX-ASSY-002.A"
+          }
+        ]
+      ],
+      "policy_rule": null,
+      "rationale": "Assess GEARBOX-ASSY-002.A because it contains or configures the item whose supplier is changing.",
+      "reviewer_function": "design",
+      "reviewer_status": "pending",
+      "revision_need": "review_required",
+      "target_id": "GEARBOX-ASSY-002.A",
+      "target_kind": "item_revision"
+    },
+    {
+      "ecr_id": "ECR-037",
+      "evidence_refs": [
+        "REL-015"
+      ],
+      "evidence_status": "verified_structured_link",
+      "finding_id": "ECR-037-F006",
+      "link_basis": "direct",
+      "narrative": null,
+      "paths": [
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "BEARING-001.C"
+          },
+          {
+            "edge_key": "REL-015",
+            "etype": "inspected_by",
+            "node": "IP-BRG-001.A"
+          }
+        ]
+      ],
+      "policy_rule": null,
+      "rationale": "Review the linked incoming inspection plan IP-BRG-001.A for supplier-specific controls.",
+      "reviewer_function": "quality",
+      "reviewer_status": "pending",
+      "revision_need": "review_required",
+      "target_id": "IP-BRG-001.A",
+      "target_kind": "document_revision"
+    },
+    {
+      "ecr_id": "ECR-037",
+      "evidence_refs": [
+        "REL-014"
+      ],
+      "evidence_status": "verified_structured_link",
+      "finding_id": "ECR-037-F007",
+      "link_basis": "direct",
+      "narrative": null,
+      "paths": [
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "BEARING-001.C"
+          },
+          {
+            "edge_key": "REL-014",
+            "etype": "purchased_per",
+            "node": "PS-BRG-001.A"
+          }
+        ]
+      ],
+      "policy_rule": null,
+      "rationale": "Review the linked purchase specification PS-BRG-001.A for the proposed supplier change.",
+      "reviewer_function": "procurement_supplier",
+      "reviewer_status": "pending",
+      "revision_need": "review_required",
+      "target_id": "PS-BRG-001.A",
+      "target_kind": "document_revision"
+    },
+    {
+      "ecr_id": "ECR-037",
+      "evidence_refs": [
+        "BOM-005"
+      ],
+      "evidence_status": "verified_structured_link",
+      "finding_id": "ECR-037-F008",
+      "link_basis": "derived",
+      "narrative": null,
+      "paths": [
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "BEARING-001.C"
+          },
+          {
+            "edge_key": "BOM-005",
+            "etype": "contains",
+            "node": "SA-INSHAFT-001.A"
+          }
+        ]
+      ],
+      "policy_rule": null,
+      "rationale": "Assess SA-INSHAFT-001.A because it contains or configures the item whose supplier is changing.",
+      "reviewer_function": "design",
+      "reviewer_status": "pending",
+      "revision_need": "review_required",
+      "target_id": "SA-INSHAFT-001.A",
+      "target_kind": "item_revision"
+    },
+    {
+      "ecr_id": "ECR-037",
+      "evidence_refs": [
+        "BOM-009"
+      ],
+      "evidence_status": "verified_structured_link",
+      "finding_id": "ECR-037-F009",
+      "link_basis": "derived",
+      "narrative": null,
+      "paths": [
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "BEARING-001.C"
+          },
+          {
+            "edge_key": "BOM-009",
+            "etype": "contains",
+            "node": "SA-OUTSHAFT-001.A"
+          }
+        ]
+      ],
+      "policy_rule": null,
+      "rationale": "Assess SA-OUTSHAFT-001.A because it contains or configures the item whose supplier is changing.",
+      "reviewer_function": "design",
+      "reviewer_status": "pending",
+      "revision_need": "review_required",
+      "target_id": "SA-OUTSHAFT-001.A",
+      "target_kind": "item_revision"
+    },
+    {
+      "ecr_id": "ECR-037",
+      "evidence_refs": [
+        "SUPPLIER_PART:VND-005:BEARING-001:2026-01-01"
+      ],
+      "evidence_status": "verified_structured_link",
+      "finding_id": "ECR-037-F010",
+      "link_basis": "direct",
+      "narrative": null,
+      "paths": [
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "BEARING-001.C"
+          },
+          {
+            "edge_key": "SUPPLIER_PART:VND-005:BEARING-001:2026-01-01",
+            "etype": "supplier_part",
+            "node": "VND-005"
+          }
+        ]
+      ],
+      "policy_rule": null,
+      "rationale": "Verify supplier record VND-005 and its approval status for the changed item.",
+      "reviewer_function": "procurement_supplier",
+      "reviewer_status": "pending",
+      "revision_need": "review_required",
+      "target_id": "VND-005",
+      "target_kind": "supplier"
+    },
+    {
+      "ecr_id": "ECR-037",
+      "evidence_refs": [
+        "SUPPLIER_PART:VND-006:BEARING-001:2026-01-01"
+      ],
+      "evidence_status": "verified_structured_link",
+      "finding_id": "ECR-037-F011",
+      "link_basis": "direct",
+      "narrative": null,
+      "paths": [
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "BEARING-001.C"
+          },
+          {
+            "edge_key": "SUPPLIER_PART:VND-006:BEARING-001:2026-01-01",
+            "etype": "supplier_part",
+            "node": "VND-006"
+          }
+        ]
+      ],
+      "policy_rule": null,
+      "rationale": "Verify supplier record VND-006 and its approval status for the changed item.",
+      "reviewer_function": "procurement_supplier",
+      "reviewer_status": "pending",
+      "revision_need": "review_required",
+      "target_id": "VND-006",
+      "target_kind": "supplier"
+    },
+    {
+      "ecr_id": "ECR-037",
+      "evidence_refs": [],
+      "evidence_status": "rule_generated",
+      "finding_id": "ECR-037-F012",
+      "link_basis": "conditional",
+      "narrative": null,
+      "paths": [
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "BEARING-001.C"
+          },
+          {
+            "edge_key": "BOM-005",
+            "etype": "contains",
+            "node": "SA-INSHAFT-001.A"
+          },
+          {
+            "edge_key": "BOM-002",
+            "etype": "contains",
+            "node": "GEARBOX-ASSY-001.C"
+          },
+          {
+            "edge_key": "TOP:CFG-STD-001",
+            "etype": "has_top_item",
+            "node": "CFG-STD-001"
+          },
+          {
+            "edge_key": "CR-ANCESTOR-WI",
+            "etype": "rule",
+            "node": "WI-ASSY-001.A"
+          }
+        ],
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "BEARING-001.C"
+          },
+          {
+            "edge_key": "BOM-005",
+            "etype": "contains",
+            "node": "SA-INSHAFT-001.A"
+          },
+          {
+            "edge_key": "BOM-012",
+            "etype": "contains",
+            "node": "GEARBOX-ASSY-002.A"
+          },
+          {
+            "edge_key": "TOP:CFG-HD-001",
+            "etype": "has_top_item",
+            "node": "CFG-HD-001"
+          },
+          {
+            "edge_key": "CR-ANCESTOR-WI",
+            "etype": "rule",
+            "node": "WI-ASSY-001.A"
+          }
+        ],
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "BEARING-001.C"
+          },
+          {
+            "edge_key": "BOM-009",
+            "etype": "contains",
+            "node": "SA-OUTSHAFT-001.A"
+          },
+          {
+            "edge_key": "BOM-006",
+            "etype": "contains",
+            "node": "GEARBOX-ASSY-001.C"
+          },
+          {
+            "edge_key": "TOP:CFG-STD-001",
+            "etype": "has_top_item",
+            "node": "CFG-STD-001"
+          },
+          {
+            "edge_key": "CR-ANCESTOR-WI",
+            "etype": "rule",
+            "node": "WI-ASSY-001.A"
+          }
+        ],
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "BEARING-001.C"
+          },
+          {
+            "edge_key": "BOM-009",
+            "etype": "contains",
+            "node": "SA-OUTSHAFT-001.A"
+          },
+          {
+            "edge_key": "BOM-013",
+            "etype": "contains",
+            "node": "GEARBOX-ASSY-002.A"
+          },
+          {
+            "edge_key": "TOP:CFG-HD-001",
+            "etype": "has_top_item",
+            "node": "CFG-HD-001"
+          },
+          {
+            "edge_key": "CR-ANCESTOR-WI",
+            "etype": "rule",
+            "node": "WI-ASSY-001.A"
+          }
+        ]
+      ],
+      "policy_rule": "CR-ANCESTOR-WI",
+      "rationale": "Review WI-ASSY-001.A only if receiving or assembly instructions depend on the supplier; no stored link establishes this impact.",
+      "reviewer_function": "manufacturing",
+      "reviewer_status": "pending",
+      "revision_need": "review_required",
+      "target_id": "WI-ASSY-001.A",
+      "target_kind": "document_revision"
+    }
+  ],
+  "policy_hash": "ce196d49ec4340b6171a8bed1bc7be82f3a58d2f375f20e5567bdde7849ae111",
+  "snapshot_hash": "1be18a2de063e4e60481adb47d5138357c7cfe7a90637a9281ad97e60289ff56",
+  "unresolved_ids": []
+}

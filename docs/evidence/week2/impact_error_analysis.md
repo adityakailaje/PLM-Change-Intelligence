@@ -18,6 +18,20 @@ This review classifies every difference in the original-label raw scorecard. It 
 
 No evidence supports a seed-data correction for these differences. No holdout label or policy rule was changed during this review. No `revision_need` mismatches were found. The sole erratum corrects ECR-037's classification vocabulary to match the documented meaning of BOM-derived impacts.
 
+## Week 2 Close-out Review (ADR-014)
+
+The raw rows above remain the pre-tuning baseline. After that baseline was
+preserved, the owner accepted limited policy corrections for ECR-031 and
+ECR-037, documented in ADR-014 and `docs/week2_results.md`. The ECR-031
+`WI-ASSY-001` false positive is reclassified from the initial engine-bug
+hypothesis to a policy-scope gap: the engine correctly applied the configured
+rule, but the material-change policy should not have enabled that candidate.
+The material-change where-used findings were also outside the expected scope.
+The ECR-037 target-as-absence finding and supplier-parent routing were fixed in
+policy. ECR-038 was not used for these decisions. The final scorecard retains
+the unresolved ECR-024/ECR-031 conditional misses and the two ECR-038 false
+positives; no source data was invented or modified.
+
 ## Routing Decisions Retained in the Raw Policy
 
 The current policy keeps functional responsibility explicit: design for design definitions and structural review, manufacturing for process/instruction impacts, quality for inspection/certification, and procurement / supplier for sourcing and supplier records. The observed ECR-031 heat-treatment and ECR-037 supplier-change routing gaps are recorded above rather than silently changing the raw baseline. Every difference is classified as an engine bug, policy gap or label error; no data error was supported by the available source records.

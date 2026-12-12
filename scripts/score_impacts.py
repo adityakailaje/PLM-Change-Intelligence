@@ -131,7 +131,7 @@ def _scorecard_markdown(
         ),
         "",
         (
-            f"These scores use the {label_version} labels without policy tuning. "
+            f"These scores use the {label_version} labels and configured policy. "
             "Record IDs are normalized to their base IDs. `n/a` means the ratio "
             "denominator is zero, not perfect performance."
         ),
@@ -242,7 +242,7 @@ def _scorecard_markdown(
         )
     else:
         output.append(
-            "This corrected-label comparison must be read alongside the original-label raw baseline."
+            "This corrected-label comparison uses the checked-in impact policy. Read it alongside the original-label raw baseline; ECR-038 was held out from policy changes."
         )
     return "\n".join(output) + "\n"
 
@@ -290,9 +290,19 @@ def main() -> None:
         default="original",
         help="score against the frozen original labels or current corrected labels",
     )
+    parser.add_argument(
+        "--policy-path",
+        type=Path,
+        default=DEFAULT_POLICY_PATH,
+        help="policy YAML path (use the archived baseline policy to reproduce raw scores)",
+    )
     parser.add_argument("--output", type=Path, default=Path("docs/evidence/week2/impact_scorecard_raw.md"))
     args = parser.parse_args()
-    report = calculate_scorecard(as_of=args.as_of, label_version=args.label_version)
+    report = calculate_scorecard(
+        as_of=args.as_of,
+        label_version=args.label_version,
+        policy_path=args.policy_path,
+    )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(report, encoding="utf-8")
     print(report, end="")

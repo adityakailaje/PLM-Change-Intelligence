@@ -243,6 +243,39 @@ The Day 11 plan labels this decision ADR-009, but that ID is already assigned to
 
 The validation report can expose all snapshot issues while readiness remains correctly scoped to one change. The future readiness service must use explicit target/affected records and must not hide unrelated diagnostics or whitelist fixture IDs. Rule severities and lifecycle state sets are reviewable configuration and must be covered by tests.
 
+## ADR-014: Apply Scored Impact-Scope Corrections Without Tuning the Holdout
+
+- Status: Accepted
+- Date: 2026-12-12
+
+### Context
+
+The raw impact evaluation identified excess structural/conditional findings in
+ECR-031 and an emitted target record in ECR-037 that represented missing
+evidence rather than a separate record. ECR-038 is reserved as a holdout and
+must not guide these changes.
+
+### Decision
+
+Configure material changes without generic where-used expansion and without
+the ancestor work-instruction conditional rule. For supplier changes, route
+item-revision where-used ancestors to Design and configuration roots to
+Procurement/Supplier. Remove the supplier-change missing-interchangeability
+absence rule that returned the changed bearing revision itself; keep the
+separate work-instruction candidate where specified by policy. Do not alter
+ECR-038 labels or use its outcomes to select these changes. Preserve original
+labels and the raw scorecard; apply label correction only through the dated
+errata.
+
+### Consequences
+
+The current-policy scorecard removes the identified ECR-031 and ECR-037
+false positives and aligns ECR-037 reviewer routing. ECR-024 and ECR-031
+conditional false negatives remain because the source scenarios lack a
+verified link or explicit candidate identity. Two ECR-038 confirmed false
+positives remain visible. The policy remains a synthetic prototype decision,
+not independent engineering validation; report both raw and revised scores.
+
 ## Record template
 
 ### ADR-NNN: <short title>

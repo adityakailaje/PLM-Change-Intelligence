@@ -416,31 +416,40 @@ def _collect_drafts(
                 evidence_refs={row_key},
             )
 
-    paths, _ = where_used(graph, target_id, as_of=as_of)
-    root_path = _root_path(target_id)
     where_used_rule = type_policy.derived.where_used
-    for path in paths:
-        current_path = list(root_path)
-        evidence_refs: set[str] = set()
-        for step in path:
-            current_path.append(
-                PathStep(node=step.node, etype=step.etype, edge_key=step.edge_key)
-            )
-            if step.edge_key:
-                evidence_refs.add(step.edge_key)
-            _add_draft(
-                drafts,
-                target_id=step.node,
-                link_basis="derived",
-                revision_need=where_used_rule.revision_need,
-                evidence_status="verified_structured_link",
-                reviewer_function=where_used_rule.reviewer,
-                rationale=_format_rationale(
-                    where_used_rule.rationale, step.node, change
-                ),
-                paths=[tuple(current_path)],
-                evidence_refs=set(evidence_refs),
-            )
+    paths: list[tuple[Step, ...]] = []
+    if where_used_rule.enabled is not False:
+        paths, _ = where_used(graph, target_id, as_of=as_of)
+        root_path = _root_path(target_id)
+        for path in paths:
+            current_path = list(root_path)
+            evidence_refs: set[str] = set()
+            for step in path:
+                current_path.append(
+                    PathStep(node=step.node, etype=step.etype, edge_key=step.edge_key)
+                )
+                if step.edge_key:
+                    evidence_refs.add(step.edge_key)
+                node_kind = graph.nodes[step.node].get("kind")
+                reviewer = (
+                    where_used_rule.configuration_reviewer
+                    if node_kind == "configuration"
+                    and where_used_rule.configuration_reviewer is not None
+                    else where_used_rule.reviewer
+                )
+                _add_draft(
+                    drafts,
+                    target_id=step.node,
+                    link_basis="derived",
+                    revision_need=where_used_rule.revision_need,
+                    evidence_status="verified_structured_link",
+                    reviewer_function=reviewer,
+                    rationale=_format_rationale(
+                        where_used_rule.rationale, step.node, change
+                    ),
+                    paths=[tuple(current_path)],
+                    evidence_refs=set(evidence_refs),
+                )
 
     _apply_document_chain(graph, change, type_policy, drafts)
     _apply_conditional_rules(

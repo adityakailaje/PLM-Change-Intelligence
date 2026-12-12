@@ -1,0 +1,225 @@
+{
+  "as_of": "2026-06-01",
+  "findings": [
+    {
+      "ecr_id": "ECR-031",
+      "evidence_refs": [
+        "REL-008"
+      ],
+      "evidence_status": "verified_structured_link",
+      "finding_id": "ECR-031-F001",
+      "link_basis": "direct",
+      "narrative": null,
+      "paths": [
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "GEAR-INPUT-001.A"
+          },
+          {
+            "edge_key": "REL-008",
+            "etype": "described_by",
+            "node": "CAD-GIN-001.A"
+          }
+        ]
+      ],
+      "policy_rule": null,
+      "rationale": "Review the linked design record CAD-GIN-001.A for assumptions affected by the material change.",
+      "reviewer_function": "design",
+      "reviewer_status": "pending",
+      "revision_need": "review_required",
+      "target_id": "CAD-GIN-001.A",
+      "target_kind": "document_revision"
+    },
+    {
+      "ecr_id": "ECR-031",
+      "evidence_refs": [
+        "REL-009"
+      ],
+      "evidence_status": "verified_structured_link",
+      "finding_id": "ECR-031-F002",
+      "link_basis": "direct",
+      "narrative": null,
+      "paths": [
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "GEAR-INPUT-001.A"
+          },
+          {
+            "edge_key": "REL-009",
+            "etype": "described_by",
+            "node": "DRW-GIN-001.A"
+          }
+        ]
+      ],
+      "policy_rule": null,
+      "rationale": "Review the linked design record DRW-GIN-001.A for assumptions affected by the material change.",
+      "reviewer_function": "design",
+      "reviewer_status": "pending",
+      "revision_need": "review_required",
+      "target_id": "DRW-GIN-001.A",
+      "target_kind": "document_revision"
+    },
+    {
+      "ecr_id": "ECR-031",
+      "evidence_refs": [
+        "REL-013"
+      ],
+      "evidence_status": "verified_structured_link",
+      "finding_id": "ECR-031-F003",
+      "link_basis": "direct",
+      "narrative": null,
+      "paths": [
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "GEAR-INPUT-001.A"
+          },
+          {
+            "edge_key": "REL-013",
+            "etype": "inspected_by",
+            "node": "IP-GIN-001.A"
+          }
+        ]
+      ],
+      "policy_rule": null,
+      "rationale": "Review the linked inspection plan IP-GIN-001.A for material-specific controls.",
+      "reviewer_function": "quality",
+      "reviewer_status": "pending",
+      "revision_need": "review_required",
+      "target_id": "IP-GIN-001.A",
+      "target_kind": "document_revision"
+    },
+    {
+      "ecr_id": "ECR-031",
+      "evidence_refs": [
+        "REL-012"
+      ],
+      "evidence_status": "verified_structured_link",
+      "finding_id": "ECR-031-F004",
+      "link_basis": "direct",
+      "narrative": null,
+      "paths": [
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "GEAR-INPUT-001.A"
+          },
+          {
+            "edge_key": "REL-012",
+            "etype": "manufactured_by",
+            "node": "PP-GEAR-001.A"
+          }
+        ]
+      ],
+      "policy_rule": null,
+      "rationale": "Review the linked process plan PP-GEAR-001.A for material-dependent process requirements.",
+      "reviewer_function": "manufacturing",
+      "reviewer_status": "pending",
+      "revision_need": "review_required",
+      "target_id": "PP-GEAR-001.A",
+      "target_kind": "document_revision"
+    },
+    {
+      "ecr_id": "ECR-031",
+      "evidence_refs": [
+        "REL-011"
+      ],
+      "evidence_status": "verified_structured_link",
+      "finding_id": "ECR-031-F005",
+      "link_basis": "direct",
+      "narrative": null,
+      "paths": [
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "GEAR-INPUT-001.A"
+          },
+          {
+            "edge_key": "REL-011",
+            "etype": "specified_by",
+            "node": "SPEC-HT-001.A"
+          }
+        ]
+      ],
+      "policy_rule": null,
+      "rationale": "Review the linked specification SPEC-HT-001.A as evidence for the material change.",
+      "reviewer_function": "design",
+      "reviewer_status": "pending",
+      "revision_need": "review_required",
+      "target_id": "SPEC-HT-001.A",
+      "target_kind": "document_revision"
+    },
+    {
+      "ecr_id": "ECR-031",
+      "evidence_refs": [
+        "REL-010"
+      ],
+      "evidence_status": "verified_structured_link",
+      "finding_id": "ECR-031-F006",
+      "link_basis": "direct",
+      "narrative": null,
+      "paths": [
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "GEAR-INPUT-001.A"
+          },
+          {
+            "edge_key": "REL-010",
+            "etype": "specified_by",
+            "node": "SPEC-MAT-STL-001.A"
+          }
+        ]
+      ],
+      "policy_rule": null,
+      "rationale": "Review the linked specification SPEC-MAT-STL-001.A as evidence for the material change.",
+      "reviewer_function": "design",
+      "reviewer_status": "pending",
+      "revision_need": "review_required",
+      "target_id": "SPEC-MAT-STL-001.A",
+      "target_kind": "document_revision"
+    },
+    {
+      "ecr_id": "ECR-031",
+      "evidence_refs": [
+        "SUPPLIER_PART:VND-003:GEAR-INPUT-001:2026-01-01"
+      ],
+      "evidence_status": "verified_structured_link",
+      "finding_id": "ECR-031-F007",
+      "link_basis": "direct",
+      "narrative": null,
+      "paths": [
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "GEAR-INPUT-001.A"
+          },
+          {
+            "edge_key": "SUPPLIER_PART:VND-003:GEAR-INPUT-001:2026-01-01",
+            "etype": "supplier_part",
+            "node": "VND-003"
+          }
+        ]
+      ],
+      "policy_rule": null,
+      "rationale": "Verify supplier record VND-003 and its approval status for the changed item.",
+      "reviewer_function": "procurement_supplier",
+      "reviewer_status": "pending",
+      "revision_need": "review_required",
+      "target_id": "VND-003",
+      "target_kind": "supplier"
+    }
+  ],
+  "policy_hash": "ce196d49ec4340b6171a8bed1bc7be82f3a58d2f375f20e5567bdde7849ae111",
+  "snapshot_hash": "1be18a2de063e4e60481adb47d5138357c7cfe7a90637a9281ad97e60289ff56",
+  "unresolved_ids": []
+}

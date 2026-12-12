@@ -1,0 +1,422 @@
+{
+  "as_of": "2026-06-01",
+  "findings": [
+    {
+      "ecr_id": "ECR-024",
+      "evidence_refs": [
+        "REL-001"
+      ],
+      "evidence_status": "verified_structured_link",
+      "finding_id": "ECR-024-F001",
+      "link_basis": "direct",
+      "narrative": null,
+      "paths": [
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "GBX-HSG-001.B"
+          },
+          {
+            "edge_key": "REL-001",
+            "etype": "described_by",
+            "node": "CAD-HSG-001.B"
+          }
+        ]
+      ],
+      "policy_rule": null,
+      "rationale": "Update the design definition for the changed dimension on CAD-HSG-001.B.",
+      "reviewer_function": "design",
+      "reviewer_status": "pending",
+      "revision_need": "confirmed",
+      "target_id": "CAD-HSG-001.B",
+      "target_kind": "document_revision"
+    },
+    {
+      "ecr_id": "ECR-024",
+      "evidence_refs": [
+        "BOM-011",
+        "TOP:CFG-HD-001"
+      ],
+      "evidence_status": "verified_structured_link",
+      "finding_id": "ECR-024-F002",
+      "link_basis": "derived",
+      "narrative": null,
+      "paths": [
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "GBX-HSG-001.B"
+          },
+          {
+            "edge_key": "BOM-011",
+            "etype": "contains",
+            "node": "GEARBOX-ASSY-002.A"
+          },
+          {
+            "edge_key": "TOP:CFG-HD-001",
+            "etype": "has_top_item",
+            "node": "CFG-HD-001"
+          }
+        ]
+      ],
+      "policy_rule": null,
+      "rationale": "Assess CFG-HD-001 because it contains or configures the changed item.",
+      "reviewer_function": "design",
+      "reviewer_status": "pending",
+      "revision_need": "review_required",
+      "target_id": "CFG-HD-001",
+      "target_kind": "configuration"
+    },
+    {
+      "ecr_id": "ECR-024",
+      "evidence_refs": [
+        "BOM-001",
+        "TOP:CFG-STD-001"
+      ],
+      "evidence_status": "verified_structured_link",
+      "finding_id": "ECR-024-F003",
+      "link_basis": "derived",
+      "narrative": null,
+      "paths": [
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "GBX-HSG-001.B"
+          },
+          {
+            "edge_key": "BOM-001",
+            "etype": "contains",
+            "node": "GEARBOX-ASSY-001.C"
+          },
+          {
+            "edge_key": "TOP:CFG-STD-001",
+            "etype": "has_top_item",
+            "node": "CFG-STD-001"
+          }
+        ]
+      ],
+      "policy_rule": null,
+      "rationale": "Assess CFG-STD-001 because it contains or configures the changed item.",
+      "reviewer_function": "design",
+      "reviewer_status": "pending",
+      "revision_need": "review_required",
+      "target_id": "CFG-STD-001",
+      "target_kind": "configuration"
+    },
+    {
+      "ecr_id": "ECR-024",
+      "evidence_refs": [
+        "REL-002"
+      ],
+      "evidence_status": "verified_structured_link",
+      "finding_id": "ECR-024-F004",
+      "link_basis": "direct",
+      "narrative": null,
+      "paths": [
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "GBX-HSG-001.B"
+          },
+          {
+            "edge_key": "REL-002",
+            "etype": "described_by",
+            "node": "DRW-HSG-001.B"
+          }
+        ]
+      ],
+      "policy_rule": null,
+      "rationale": "Update the design definition for the changed dimension on DRW-HSG-001.B.",
+      "reviewer_function": "design",
+      "reviewer_status": "pending",
+      "revision_need": "confirmed",
+      "target_id": "DRW-HSG-001.B",
+      "target_kind": "document_revision"
+    },
+    {
+      "ecr_id": "ECR-024",
+      "evidence_refs": [
+        "REL-005"
+      ],
+      "evidence_status": "verified_structured_link",
+      "finding_id": "ECR-024-F005",
+      "link_basis": "direct",
+      "narrative": null,
+      "paths": [
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "GBX-HSG-001.B"
+          },
+          {
+            "edge_key": "REL-005",
+            "etype": "validated_by",
+            "node": "FEA-HSG-001.A"
+          }
+        ]
+      ],
+      "policy_rule": null,
+      "rationale": "Assess linked validation evidence FEA-HSG-001.A against the changed dimension.",
+      "reviewer_function": "design",
+      "reviewer_status": "pending",
+      "revision_need": "review_required",
+      "target_id": "FEA-HSG-001.A",
+      "target_kind": "document_revision"
+    },
+    {
+      "ecr_id": "ECR-024",
+      "evidence_refs": [
+        "BOM-001"
+      ],
+      "evidence_status": "verified_structured_link",
+      "finding_id": "ECR-024-F006",
+      "link_basis": "derived",
+      "narrative": null,
+      "paths": [
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "GBX-HSG-001.B"
+          },
+          {
+            "edge_key": "BOM-001",
+            "etype": "contains",
+            "node": "GEARBOX-ASSY-001.C"
+          }
+        ]
+      ],
+      "policy_rule": null,
+      "rationale": "Assess GEARBOX-ASSY-001.C because it contains or configures the changed item.",
+      "reviewer_function": "design",
+      "reviewer_status": "pending",
+      "revision_need": "review_required",
+      "target_id": "GEARBOX-ASSY-001.C",
+      "target_kind": "item_revision"
+    },
+    {
+      "ecr_id": "ECR-024",
+      "evidence_refs": [
+        "BOM-011"
+      ],
+      "evidence_status": "verified_structured_link",
+      "finding_id": "ECR-024-F007",
+      "link_basis": "derived",
+      "narrative": null,
+      "paths": [
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "GBX-HSG-001.B"
+          },
+          {
+            "edge_key": "BOM-011",
+            "etype": "contains",
+            "node": "GEARBOX-ASSY-002.A"
+          }
+        ]
+      ],
+      "policy_rule": null,
+      "rationale": "Assess GEARBOX-ASSY-002.A because it contains or configures the changed item.",
+      "reviewer_function": "design",
+      "reviewer_status": "pending",
+      "revision_need": "review_required",
+      "target_id": "GEARBOX-ASSY-002.A",
+      "target_kind": "item_revision"
+    },
+    {
+      "ecr_id": "ECR-024",
+      "evidence_refs": [
+        "REL-006"
+      ],
+      "evidence_status": "verified_structured_link",
+      "finding_id": "ECR-024-F008",
+      "link_basis": "direct",
+      "narrative": null,
+      "paths": [
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "GBX-HSG-001.B"
+          },
+          {
+            "edge_key": "REL-006",
+            "etype": "inspected_by",
+            "node": "IP-HSG-001.A"
+          }
+        ]
+      ],
+      "policy_rule": null,
+      "rationale": "Review the linked inspection plan IP-HSG-001.A for measurement and acceptance coverage.",
+      "reviewer_function": "quality",
+      "reviewer_status": "pending",
+      "revision_need": "review_required",
+      "target_id": "IP-HSG-001.A",
+      "target_kind": "document_revision"
+    },
+    {
+      "ecr_id": "ECR-024",
+      "evidence_refs": [
+        "REL-003"
+      ],
+      "evidence_status": "verified_structured_link",
+      "finding_id": "ECR-024-F009",
+      "link_basis": "direct",
+      "narrative": null,
+      "paths": [
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "GBX-HSG-001.B"
+          },
+          {
+            "edge_key": "REL-003",
+            "etype": "manufactured_by",
+            "node": "PP-CAST-001.A"
+          }
+        ]
+      ],
+      "policy_rule": null,
+      "rationale": "Review the linked manufacturing plan PP-CAST-001.A for process effects of the changed dimension.",
+      "reviewer_function": "manufacturing",
+      "reviewer_status": "pending",
+      "revision_need": "review_required",
+      "target_id": "PP-CAST-001.A",
+      "target_kind": "document_revision"
+    },
+    {
+      "ecr_id": "ECR-024",
+      "evidence_refs": [
+        "REL-004"
+      ],
+      "evidence_status": "verified_structured_link",
+      "finding_id": "ECR-024-F010",
+      "link_basis": "direct",
+      "narrative": null,
+      "paths": [
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "GBX-HSG-001.B"
+          },
+          {
+            "edge_key": "REL-004",
+            "etype": "manufactured_by",
+            "node": "PP-MACH-001.A"
+          }
+        ]
+      ],
+      "policy_rule": null,
+      "rationale": "Review the linked manufacturing plan PP-MACH-001.A for process effects of the changed dimension.",
+      "reviewer_function": "manufacturing",
+      "reviewer_status": "pending",
+      "revision_need": "review_required",
+      "target_id": "PP-MACH-001.A",
+      "target_kind": "document_revision"
+    },
+    {
+      "ecr_id": "ECR-024",
+      "evidence_refs": [
+        "REL-007"
+      ],
+      "evidence_status": "verified_structured_link",
+      "finding_id": "ECR-024-F011",
+      "link_basis": "direct",
+      "narrative": null,
+      "paths": [
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "GBX-HSG-001.B"
+          },
+          {
+            "edge_key": "REL-007",
+            "etype": "specified_by",
+            "node": "SPEC-MAT-AL-001.A"
+          }
+        ]
+      ],
+      "policy_rule": null,
+      "rationale": "Review the linked specification SPEC-MAT-AL-001.A for assumptions affected by the changed dimension.",
+      "reviewer_function": "design",
+      "reviewer_status": "pending",
+      "revision_need": "review_required",
+      "target_id": "SPEC-MAT-AL-001.A",
+      "target_kind": "document_revision"
+    },
+    {
+      "ecr_id": "ECR-024",
+      "evidence_refs": [],
+      "evidence_status": "rule_generated",
+      "finding_id": "ECR-024-F012",
+      "link_basis": "conditional",
+      "narrative": null,
+      "paths": [
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "GBX-HSG-001.B"
+          },
+          {
+            "edge_key": "BOM-001",
+            "etype": "contains",
+            "node": "GEARBOX-ASSY-001.C"
+          },
+          {
+            "edge_key": "TOP:CFG-STD-001",
+            "etype": "has_top_item",
+            "node": "CFG-STD-001"
+          },
+          {
+            "edge_key": "CR-ANCESTOR-WI",
+            "etype": "rule",
+            "node": "WI-ASSY-001.A"
+          }
+        ],
+        [
+          {
+            "edge_key": "",
+            "etype": "root",
+            "node": "GBX-HSG-001.B"
+          },
+          {
+            "edge_key": "BOM-011",
+            "etype": "contains",
+            "node": "GEARBOX-ASSY-002.A"
+          },
+          {
+            "edge_key": "TOP:CFG-HD-001",
+            "etype": "has_top_item",
+            "node": "CFG-HD-001"
+          },
+          {
+            "edge_key": "CR-ANCESTOR-WI",
+            "etype": "rule",
+            "node": "WI-ASSY-001.A"
+          }
+        ]
+      ],
+      "policy_rule": "CR-ANCESTOR-WI",
+      "rationale": "Review WI-ASSY-001.A only if it encodes assembly steps affected by the changed item; no stored link establishes this impact.",
+      "reviewer_function": "manufacturing",
+      "reviewer_status": "pending",
+      "revision_need": "review_required",
+      "target_id": "WI-ASSY-001.A",
+      "target_kind": "document_revision"
+    }
+  ],
+  "policy_hash": "ce196d49ec4340b6171a8bed1bc7be82f3a58d2f375f20e5567bdde7849ae111",
+  "snapshot_hash": "1be18a2de063e4e60481adb47d5138357c7cfe7a90637a9281ad97e60289ff56",
+  "unresolved_ids": []
+}

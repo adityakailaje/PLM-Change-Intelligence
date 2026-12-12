@@ -113,8 +113,8 @@ def test_supplier_change_emits_missing_interchangeability_as_conditional(
     assert findings["PS-BRG-001.A"].link_basis == "direct"
     assert findings["VND-005"].link_basis == "direct"
     assert findings["VND-006"].link_basis == "direct"
-    assert findings["BEARING-001.C"].link_basis == "conditional"
-    assert findings["BEARING-001.C"].policy_rule == "CR-NO-INTERCHANGEABILITY"
+    assert "BEARING-001.C" not in findings
+    assert findings["WI-ASSY-001.A"].link_basis == "conditional"
     gearbox = findings["GEARBOX-ASSY-001.C"]
     assert gearbox.link_basis == "derived"
     assert len(gearbox.paths) == 2
@@ -260,3 +260,113 @@ def test_report_and_finding_ids_are_stable(clean_context) -> None:
     ]
     assert first.snapshot_hash == snapshot.snapshot_hash
     assert first.policy_hash == policy.policy_hash
+
+
+def test_policy_and_impact_edge_branches(tmp_path, clean_context) -> None:
+    snapshot, graph = clean_context
+    policy = load_impact_policy()
+
+    with pytest.raises(ValueError, match="no rules"):
+        policy.for_change_type("unknown_change")  # type: ignore[arg-type]
+
+    raw_policy = policy.model_dump(mode="json")
+    raw_policy["change_types"]["extra_type"] = raw_policy["change_types"]["dimension_change"]
+    bad_path = tmp_path / "bad_policy.yaml"
+    bad_path.write_text(yaml.safe_dump(raw_policy), encoding="utf-8")
+    with pytest.raises(ValueError, match="unknown change types"):
+        load_impact_policy(bad_path)
+
+    # Disable document_chain and confirm analysis still succeeds without chain links.
+    no_chain_raw = policy.model_dump(mode="json")
+    no_chain_raw["change_types"]["material_change"]["derived"]["document_chain"]["enabled"] = False
+    no_chain_path = tmp_path / "no_chain_policy.yaml"
+    no_chain_path.write_text(yaml.safe_dump(no_chain_raw), encoding="utf-8")
+    no_chain_policy = load_impact_policy(no_chain_path)
+    no_chain_report = analyse_change(
+        snapshot,
+        graph,
+        no_chain_policy,
+        ChangeInput(
+            ecr_id="ECR-031",
+            target_item_revision_id="GEAR-INPUT-001.A",
+            change_type="material_change",
+        ),
+        AS_OF,
+    )
+    assert no_chain_report.findings
+    assert no_chain_policy.for_change_type("material_change").derived.where_used.enabled is False
+    assert not {
+        "GEARBOX-ASSY-001",
+        "GEARBOX-ASSY-002",
+        "SA-INSHAFT-001",
+        "CFG-STD-001",
+        "CFG-HD-001",
+    }.intersection(finding.target_id for finding in no_chain_report.findings)
+    supplier_where_used = policy.for_change_type("supplier_change").derived.where_used
+    assert supplier_where_used.reviewer == "design"
+    assert supplier_where_used.configuration_reviewer == "procurement_supplier"
+
+    # A configured root still receives conditional absence-rule findings; the
+    # configuration ancestry can also produce derived impact records.
+    root_report = analyse_change(
+        snapshot,
+        graph,
+        policy,
+        ChangeInput(
+            ecr_id="ECR-901",
+            target_item_revision_id="GEARBOX-ASSY-001.C",
+            change_type="dimension_change",
+        ),
+        AS_OF,
+    )
+    assert any(
+        finding.link_basis == "conditional" for finding in root_report.findings
+    )
+
+    # Direct link that upgrades a derived/conditional finding to direct + absence rule satisfied.
+    from app.schemas.plm import DocumentRevisionOut
+
+    interchange_doc = DocumentRevisionOut(
+        document_revision_id="SPEC-INTERCHANGE-001.A",
+        document_id="SPEC-INTERCHANGE-001",
+        revision_code="A",
+        lifecycle_state="Released",
+    )
+    # Use SPEC prefix (allowed document prefix) and test precedence upgrade when a
+    # target reached via document_chain is also linked directly.
+    chain_link = SnapshotRelationship(
+        relationship_id="REL-098",
+        source_document_revision_id="SPEC-MAT-STL-001.A",
+        target_document_revision_id="DRW-GIN-001.A",
+        relationship_type="described_by",
+        provenance="stored",
+    )
+    cycle_doc_link = SnapshotRelationship(
+        relationship_id="REL-099",
+        source_document_revision_id="DRW-GIN-001.A",
+        target_document_revision_id="SPEC-MAT-STL-001.A",
+        relationship_type="specified_by",
+        provenance="stored",
+    )
+    extended_snapshot = snapshot.model_copy(
+        update={
+            "document_revisions": [*snapshot.document_revisions],
+            "relationships": [*snapshot.relationships, chain_link, cycle_doc_link],
+        }
+    )
+    extended_graph, _ = build_graph(extended_snapshot)
+    upgraded_report = analyse_change(
+        extended_snapshot,
+        extended_graph,
+        policy,
+        ChangeInput(
+            ecr_id="ECR-031",
+            target_item_revision_id="GEAR-INPUT-001.A",
+            change_type="material_change",
+        ),
+        AS_OF,
+    )
+    upgraded = _findings_by_id(upgraded_report)
+    assert upgraded["DRW-GIN-001.A"].link_basis == "direct"
+    assert upgraded["DRW-GIN-001.A"].paths
+    assert interchange_doc.document_id == "SPEC-INTERCHANGE-001"

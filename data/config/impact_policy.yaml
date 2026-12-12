@@ -82,6 +82,7 @@ change_types:
       rationale: "Verify supplier record {record_id} and its approval status for the changed item."
     derived:
       where_used:
+        enabled: false
         revision_need: review_required
         reviewer: design
         rationale: "Assess {record_id} because it contains or configures the changed item."
@@ -92,13 +93,7 @@ change_types:
         revision_need: review_required
         reviewer: procurement_supplier
         rationale: "Review {record_id}, reached through a stored document relationship from the changed item."
-    conditional_rules:
-      - id: CR-ANCESTOR-WI
-        kind: ancestor_document_family
-        document_family: WI
-        revision_need: review_required
-        reviewer: manufacturing
-        rationale: "Review {record_id} only if it encodes material-dependent assembly steps; no stored link establishes this impact."
+    conditional_rules: []
     absence_rules: []
   supplier_change:
     direct:
@@ -125,7 +120,8 @@ change_types:
     derived:
       where_used:
         revision_need: review_required
-        reviewer: procurement_supplier
+        reviewer: design
+        configuration_reviewer: procurement_supplier
         rationale: "Assess {record_id} because it contains or configures the item whose supplier is changing."
       document_chain:
         enabled: true
@@ -141,11 +137,4 @@ change_types:
         revision_need: review_required
         reviewer: manufacturing
         rationale: "Review {record_id} only if receiving or assembly instructions depend on the supplier; no stored link establishes this impact."
-    absence_rules:
-      - id: CR-NO-INTERCHANGEABILITY
-        kind: missing_document_family
-        document_family: INTERCHANGEABILITY
-        target: change_target
-        revision_need: review_required
-        reviewer: design
-        rationale: "No linked interchangeability evidence was found for {record_id}; design review is required before compatibility can be assumed."
+    absence_rules: []

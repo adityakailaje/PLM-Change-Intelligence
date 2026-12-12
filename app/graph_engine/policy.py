@@ -28,8 +28,10 @@ class DirectRule(PolicyModel):
 
 
 class WhereUsedRule(PolicyModel):
+    enabled: bool | None = None
     revision_need: RevisionNeed
     reviewer: ReviewerFunction
+    configuration_reviewer: ReviewerFunction | None = None
     rationale: str = Field(min_length=1)
 
 
