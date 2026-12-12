@@ -39,3 +39,25 @@ Where-used traversal reverses `contains` and `has_top_item`; it does not rewrite
 The adapter orders each snapshot row family by primary key. The builder inserts real nodes in ID order, then configuration, BOM and relationship edges in their source-row order. Multi-edge keys are always the BOM-line or relationship row ID. Snapshot hashing sorts row families by primary key and JSON object keys canonically.
 
 The Mermaid renderer traverses the neighborhood as undirected for display only, while drawing each edge in its original direction. It sorts node IDs and edge endpoints/keys before producing output.
+
+## Traversal
+
+All traversal functions receive an explicit `as_of` date. A date interval is active when its start is inclusive and its end is exclusive; an open boundary is unbounded. A `contains` edge is traversable only when its BOM-line effectivity includes `as_of` and its parent item revision is `Released` and effective on that date. Where-used audit mode may also include `Superseded` and `Obsolete` parent revisions that are effective on the query date. A `has_top_item` edge is traversable when its configuration effectivity and top revision are active.
+
+### BOM explosion
+
+Explosion walks `contains` edges downward in deterministic depth-first order. Each result row carries the one-based BOM level, the root-to-row revision path, the row's node ID, its quantity per parent and the product of quantities along the path as `extended_quantity`. Repeated nodes reached through distinct BOM paths produce separate rows. `rollup_quantities` sums extended quantities by revision.
+
+The current recursion path is tracked separately from globally visited nodes. A cycle edge is retained as an explosion row and reported in `cycles` as a `CycleHit`; that edge is not expanded again. Defaults are a maximum depth of 20 and a maximum of 500 explosion rows. Reaching either cap truncates the result and sets `truncated=True`.
+
+### Where-used
+
+Where-used walks `contains` and `has_top_item` edges upward, retaining each path as ordered `Step` records from the queried revision toward its parent and then configuration. `ancestors` is the sorted distinct union of nodes appearing in those paths. `max_depth` and `max_paths` default to 20 and 500; reaching either cap returns the available bounded paths without raising. A path-local cycle guard prevents repeated nodes in one path while allowing separate valid paths to the same ancestor.
+
+The Week 1 clean seed contains no BOM line whose child is `GBX-HSG-001.A`. Consequently, that specific record cannot demonstrate a historical parent from the real seed; the audit-mode test uses a small in-memory graph with existing IDs and a historical parent interval to test the `include_superseded` behavior without changing seed data.
+
+`format_path(start, path)` prints the starting revision and then each ancestor with its edge type and source-row key in brackets. For example, it can render `GBX-HSG-001.B <-[contains:BOM-001]- GEARBOX-ASSY-001.C <-[has_top_item:TOP:CFG-STD-001]- CFG-STD-001`.
+
+### Cycle inventory
+
+`bom_cycles` considers only `contains` edges, including historical or ineffective rows, because it reports structural data cycles for validation. It returns every strongly connected component with more than one node and every self-loop component. Each component includes sorted member IDs and one deterministic example cycle; components are sorted by their member tuples. This inventory reports cycles as data and does not raise an exception.

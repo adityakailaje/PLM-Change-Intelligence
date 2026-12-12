@@ -3,6 +3,7 @@ from __future__ import annotations
 from datetime import date
 
 import pytest
+from conftest import AS_OF
 from sqlalchemy import create_engine, event
 from sqlalchemy.orm import sessionmaker
 
@@ -15,8 +16,6 @@ from app.plm.mock_adapter import (
     MockPLMAdapter,
     PLMRecordNotFound,
 )
-
-AS_OF = date(2026, 6, 1)
 
 
 @pytest.fixture

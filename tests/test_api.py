@@ -1,9 +1,9 @@
 from __future__ import annotations
 
-from datetime import date
 from pathlib import Path
 
 import pytest
+from conftest import AS_OF
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, event
 from sqlalchemy.orm import sessionmaker
@@ -13,8 +13,6 @@ from app.database.connection import configure_sqlite_connection
 from app.database.defects import load_defects
 from app.database.seed import seed_database
 from app.plm.mock_adapter import MockPLMAdapter
-
-AS_OF = date(2026, 6, 1)
 
 
 @pytest.fixture
