@@ -15,15 +15,29 @@
 
 ## Slipped
 
-- Scoring differences remain: confirmed impacts include false positives in
-  ECR-031 and the ECR-038 holdout; conditional precision/recall are low and
-  sample-sensitive. No unverified labels, relationships, or policy changes
-  were introduced to conceal those differences.
+- The raw baseline includes six ECR-031 false positives and one ECR-037 false
+  positive. The reviewed policy removed those findings; two confirmed false
+  positives remain in the ECR-038 holdout. Conditional false negatives remain
+  and are recorded per record in `docs/week2_results.md`.
 - The source problem statement is absent from this checkout, so exact captions
   for C-01 to C-07 and C-10 to C-11 remain TODO in the v1.2 change note.
-- Fresh-clone verification, dependency scratch-environment verification,
-  Ollama model verification, second-person review, merge and release tagging
-  remain outstanding until performed.
+- Ollama model verification could not be performed because Ollama was not
+  installed or responding in the environment. Independent second-person label
+  review remains outstanding.
+
+## Release close-out verification
+
+- Fresh-clone quickstart checks, dependency scratch-environment checks, merge
+  to `main`, and the `v0.2-week2` release tag were completed.
+- The repository does not contain the authoritative thirteen-item Week 2
+  exit-criteria checklist. The C-01 through C-11 change-note captions are
+  incomplete as noted above. Therefore, this evidence does **not** support a
+  claim that all thirteen criteria have been individually verified. Supply
+  the authoritative checklist and map each item to evidence before making
+  that claim.
+- The remaining external verification gaps are Ollama and independent
+  second-person label review; see `docs/week2_results.md` for evaluation
+  limitations.
 
 ## Surprises
 

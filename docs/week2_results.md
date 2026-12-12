@@ -18,6 +18,34 @@ attribute details are retained in `docs/evidence/week2/`.
 reported separately for confirmed (`direct` or `derived`) and conditional
 findings. `n/a` denotes a zero denominator.
 
+### Raw baseline (original labels and pre-review policy)
+
+These values reproduce the preserved baseline in
+`docs/evidence/week2/impact_scorecard_raw.md`.
+
+| Scenario | Scope | Expected | Found | TP | FP | FN | Precision | Recall |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| ECR-024 | Confirmed | 11 | 11 | 11 | 0 | 0 | 1.000 | 1.000 |
+| ECR-024 | Conditional | 2 | 1 | 1 | 0 | 1 | 1.000 | 0.500 |
+| ECR-031 | Confirmed | 7 | 12 | 7 | 5 | 0 | 0.583 | 1.000 |
+| ECR-031 | Conditional | 1 | 1 | 0 | 1 | 1 | 0.000 | 0.000 |
+| ECR-037 | Confirmed | 11 | 11 | 11 | 0 | 0 | 1.000 | 1.000 |
+| ECR-037 | Conditional | 1 | 2 | 1 | 1 | 0 | 0.500 | 1.000 |
+| ECR-038 (holdout) | Confirmed | 9 | 11 | 9 | 2 | 0 | 0.818 | 1.000 |
+| ECR-038 (holdout) | Conditional | 1 | 1 | 1 | 0 | 0 | 1.000 | 1.000 |
+
+### Raw aggregate scores
+
+| Scope | Pooled TP | FP | FN | Pooled precision | Pooled recall | Mean scenario precision | Mean scenario recall |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| All | 41 | 9 | 2 | 0.820 | 0.953 | 0.824 | 0.950 |
+| Confirmed | 38 | 7 | 0 | 0.844 | 1.000 | 0.850 | 1.000 |
+| Conditional | 3 | 2 | 2 | 0.600 | 0.600 | 0.625 | 0.625 |
+
+### Final policy and corrected-label results
+
+These values reproduce `docs/evidence/week2/impact_scorecard_final.md`.
+
 | Scenario | Scope | Expected | Found | TP | FP | FN | Precision | Recall |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | ECR-024 | Confirmed | 11 | 11 | 11 | 0 | 0 | 1.000 | 1.000 |
@@ -33,7 +61,7 @@ The final scorecard's overall table reports the authoritative per-scope
 measurements. For the holdout, confirmed expected is 9 and found is 11: the
 report has 9 TP, 2 FP, and 0 FN, so confirmed recall is 1.000 (9/9).
 
-### Averaging
+### Final aggregate scores
 
 Both aggregation methods are reported; pooled values weight each record
 equally across scenarios, while the per-scenario mean gives each scenario
@@ -119,15 +147,23 @@ benchmark. Scorer wall-clock timings were not instrumented and are not claimed.
 
 ## Limitations
 
-These metrics are small-sample, synthetic-data results, not evidence of
-engineering correctness or production readiness. With roughly ten expected
-records per scenario, one additional miss changes recall by about ten
-percentage points; conditional metrics are especially unstable at these
-denominators. ECR-038 is a single holdout scenario. Label errata improve
-semantic consistency but do not establish that the underlying engineering
-judgement is correct. The prototype also does not establish technical
-adequacy, authorise an engineering change, or validate at production data
-volume.
+**The same person wrote the labels and the impact policy.** These scores show
+how consistently the engine applies that policy to those labels; they are not
+an independent check that either one is correct. A second reviewer checking
+the labels would make the evaluation stronger. The ECR-038 holdout and the
+planned ECR-9xx scenarios in Week 4 reduce the risk of tuning only to the
+scored examples, but do not replace independent review.
+
+There are only three policy-review scenarios and one holdout, and all use
+synthetic data. The sample is small: with around ten expected records per
+scenario, one miss can shift recall by about ten percentage points.
+Conditional metrics are especially unstable. **Do not generalise these results
+to live PLM systems or real engineering data.**
+
+An impact finding means **“review this record.”** It does not mean the
+proposed change is acceptable, necessary, safe, or approved. The prototype
+does not establish engineering adequacy or production readiness, and it does
+not authorize an engineering change.
 
 ## Reproduction
 

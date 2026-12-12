@@ -19,7 +19,7 @@ This test plan tracks the six test layers from Section 15.1 of the project probl
 | --- | --- | --- | --- |
 | `TC-01` | Change housing thickness (`ECR-024`) | Covered at deterministic engine level (`analyse_change` + `score_impacts`) | `tests/test_impact.py`, `tests/golden/ECR-024.json` |
 | `TC-02` | Change gear material (`ECR-031`) | Covered at deterministic engine level (`analyse_change` + `score_impacts`) | `tests/test_impact.py`, `tests/golden/ECR-031.json` |
-| `TC-03` | Change bearing supplier (`ECR-037`) | Covered at deterministic engine level including missing-interchangeability conditional design review | `tests/test_impact.py`, `tests/golden/ECR-037.json` |
+| `TC-03` | Change bearing supplier (`ECR-037`) | Covered at deterministic engine level; the policy retains a conditional work-instruction review candidate and does not emit the changed bearing as a proxy for missing interchangeability evidence. | `tests/test_impact.py`, `tests/golden/ECR-037.json` |
 | `TC-04` | Unknown part ID | Engine rejects unknown revision ID (`UnknownRecord`, no fuzzy match); natural-language intake/clarification deferred to Week 3 | `tests/test_impact.py`, `tests/test_api.py`, `tests/test_api_week2.py` |
 | `TC-05` | Missing change rationale | Deferred to Week 3 intake clarification workflow | — |
 | `TC-06` | BOM cycle blocks ECO readiness | Covered in scoped readiness (`SA-FIX-A-900.A` blocked by `BOM-CYCLE`) and API `409 BOM_CYCLE` | `tests/test_readiness.py`, `tests/test_api.py`, `tests/test_api_week2.py` |
