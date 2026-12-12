@@ -9,6 +9,16 @@ rules:
     enabled: true
   REF-DANGLING:
     enabled: true
+  REV-OBSOLETE-USE:
+    enabled: true
+  REV-UNRELEASED-USE:
+    enabled: true
+  REV-DOC-MISMATCH:
+    enabled: true
+  EFF-OVERLAP:
+    enabled: true
+  QUAL-STALE-PLAN:
+    enabled: true
 lifecycle_sets:
   active_parent_states:
     - Released

@@ -124,12 +124,18 @@ def bom_missing_child(ctx: RuleContext) -> Iterable[Issue]:
                 yield _issue(
                     rule_id,
                     Severity.BLOCK,
-                    (line.bom_line_id, record_id),
+                    (
+                        line.bom_line_id,
+                        line.parent_item_revision_id,
+                        line.child_item_revision_id,
+                    ),
                     f"BOM line {line.bom_line_id} has a missing {endpoint_name} item revision {record_id}.",
                     {
                         "bom_line_id": line.bom_line_id,
                         "endpoint": endpoint_name,
                         "unresolved_id": record_id,
+                        "parent_item_revision_id": line.parent_item_revision_id,
+                        "child_item_revision_id": line.child_item_revision_id,
                     },
                 )
 
@@ -371,3 +377,6 @@ def run_validation(
             for issue in definition.evaluate(ctx)
         )
     return sorted(issues, key=lambda issue: (issue.rule_id, issue.records))
+
+
+from app.validation import rules_revision as _rules_revision  # noqa: F401

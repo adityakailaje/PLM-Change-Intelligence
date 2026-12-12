@@ -50,11 +50,26 @@ class BOMCycle:
     example: tuple[str, ...]
 
 
-def _effective(start: date | None, end: date | None, as_of: date) -> bool:
+def is_effective(start: date | None, end: date | None, as_of: date) -> bool:
+    """Inclusive start, exclusive end; a missing bound is unbounded."""
     return (start is None or start <= as_of) and (end is None or as_of < end)
 
 
-def _revision_is_active(
+def intervals_overlap(
+    a_start: date | None,
+    a_end: date | None,
+    b_start: date | None,
+    b_end: date | None,
+) -> bool:
+    """True when two half-open date intervals share a calendar day."""
+    a0 = a_start or date.min
+    a1 = a_end or date.max
+    b0 = b_start or date.min
+    b1 = b_end or date.max
+    return a0 < b1 and b0 < a1
+
+
+def revision_is_active(
     graph: nx.MultiDiGraph,
     node: str,
     as_of: date,
@@ -66,7 +81,7 @@ def _revision_is_active(
     allowed_states = {"Released"}
     if include_superseded:
         allowed_states.update({"Superseded", "Obsolete"})
-    return attributes.get("lifecycle") in allowed_states and _effective(
+    return attributes.get("lifecycle") in allowed_states and is_effective(
         *attributes.get("eff", (None, None)), as_of
     )
 
@@ -76,7 +91,7 @@ def _active_children(
     parent: str,
     as_of: date,
 ) -> list[tuple[str, str, dict[str, object]]]:
-    if not _revision_is_active(graph, parent, as_of):
+    if not revision_is_active(graph, parent, as_of):
         return []
     active_edges = [
         (child, key, attributes)
@@ -84,7 +99,7 @@ def _active_children(
             parent, keys=True, data=True
         )
         if attributes.get("etype") == "contains"
-        and _effective(*attributes.get("eff", (None, None)), as_of)
+        and is_effective(*attributes.get("eff", (None, None)), as_of)
     ]
     return sorted(active_edges, key=lambda edge: (edge[0], edge[1]))
 
@@ -152,7 +167,7 @@ def explode(
                 child_extended_quantity,
             )
 
-    if _revision_is_active(graph, root, as_of):
+    if revision_is_active(graph, root, as_of):
         visit(root, (root,), frozenset({root}), Decimal(1))
     return ExplosionResult(tuple(rows), tuple(cycles), truncated)
 
@@ -193,19 +208,19 @@ def where_used(
             if edge_type not in UPWARD_EDGE_TYPES:
                 continue
             if edge_type == "contains":
-                if not _effective(*attributes.get("eff", (None, None)), as_of):
+                if not is_effective(*attributes.get("eff", (None, None)), as_of):
                     continue
-                if not _revision_is_active(
+                if not revision_is_active(
                     graph, parent, as_of, include_superseded
                 ):
                     continue
             else:
-                if not _effective(*attributes.get("eff", (None, None)), as_of):
+                if not is_effective(*attributes.get("eff", (None, None)), as_of):
                     continue
                 if (
                     not graph.nodes[parent].get("exists", False)
                     or graph.nodes[parent].get("kind") != "configuration"
-                    or not _revision_is_active(
+                    or not revision_is_active(
                         graph, node, as_of, include_superseded
                     )
                 ):
