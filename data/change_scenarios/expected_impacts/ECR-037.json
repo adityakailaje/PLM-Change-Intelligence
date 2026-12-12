@@ -46,18 +46,18 @@
     },
     {
       "record_id": "SA-INSHAFT-001",
-      "link_basis": "direct",
+      "link_basis": "derived",
       "revision_need": "review_required",
       "reviewer_function": "design",
-      "rationale": "The bearing is a direct BOM child of the input-shaft subassembly.",
+      "rationale": "The input-shaft subassembly is a where-used parent reached through BOM-005.",
       "evidence_refs": ["BOM-005"]
     },
     {
       "record_id": "SA-OUTSHAFT-001",
-      "link_basis": "direct",
+      "link_basis": "derived",
       "revision_need": "review_required",
       "reviewer_function": "design",
-      "rationale": "The bearing is also a direct BOM child of the output-shaft subassembly, so both usages need review.",
+      "rationale": "The output-shaft subassembly is a where-used parent reached through BOM-009.",
       "evidence_refs": ["BOM-009"]
     },
     {

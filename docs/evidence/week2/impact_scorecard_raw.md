@@ -1,8 +1,9 @@
 # Raw Impact Scorecard
 
-These scores use the frozen labels without policy tuning. Record IDs are normalized to their base IDs. `n/a` means the ratio denominator is zero, not perfect performance.
+These scores use the original labels without policy tuning. Record IDs are normalized to their base IDs. `n/a` means the ratio denominator is zero, not perfect performance.
 
 - Analysis date: `2026-06-01`
+- Label set: `original`
 - Snapshot hash: `1be18a2de063e4e60481adb47d5138357c7cfe7a90637a9281ad97e60289ff56`
 - Policy hash: `53595cda1b7d96bb74e3ff575c369fbd89ce0327c6bac027974cdafef560f216`
 
@@ -77,4 +78,4 @@ These scores use the frozen labels without policy tuning. Record IDs are normali
 - False negatives: none
 - False positives: SPEC-HT-001, SPEC-MAT-STL-001
 
-This is the raw baseline; any later label correction must be recorded in `docs/label_errata.md` and scored both before and after errata.
+This is the original-label raw baseline. Any later correction must be recorded in `docs/label_errata.md` and scored separately.

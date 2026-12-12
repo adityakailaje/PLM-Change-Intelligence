@@ -1,0 +1,109 @@
+{
+  "ecr_id": "ECR-037",
+  "target": "BEARING-001.C",
+  "labelled_by": "Aditya",
+  "labelled_on": "2026-12-12",
+  "expected": [
+    {
+      "record_id": "PS-BRG-001",
+      "link_basis": "direct",
+      "revision_need": "review_required",
+      "reviewer_function": "procurement_supplier",
+      "rationale": "The bearing purchase specification is directly linked and must be checked once the proposed supplier is known.",
+      "evidence_refs": ["REL-014"]
+    },
+    {
+      "record_id": "IP-BRG-001",
+      "link_basis": "direct",
+      "revision_need": "review_required",
+      "reviewer_function": "quality",
+      "rationale": "The incoming inspection plan is directly linked and requires quality review for supplier-specific controls.",
+      "evidence_refs": ["REL-015"]
+    },
+    {
+      "record_id": "CERT-BRG-001",
+      "link_basis": "direct",
+      "revision_need": "review_required",
+      "reviewer_function": "quality",
+      "rationale": "The bearing conformity certificate is directly linked; confirm the evidence remains applicable to any proposed source.",
+      "evidence_refs": ["REL-016"]
+    },
+    {
+      "record_id": "VND-005",
+      "link_basis": "direct",
+      "revision_need": "review_required",
+      "reviewer_function": "procurement_supplier",
+      "rationale": "A SupplierPart row records VND-005 as Approved for BEARING-001; verify its status and applicability against the unspecified proposed change.",
+      "evidence_refs": ["supplier_parts.csv: VND-005 / BEARING-001"]
+    },
+    {
+      "record_id": "VND-006",
+      "link_basis": "direct",
+      "revision_need": "review_required",
+      "reviewer_function": "procurement_supplier",
+      "rationale": "A SupplierPart row records VND-006 as UnderEvaluation for BEARING-001; do not treat it as approved or as the proposed supplier without clarification.",
+      "evidence_refs": ["supplier_parts.csv: VND-006 / BEARING-001"]
+    },
+    {
+      "record_id": "SA-INSHAFT-001",
+      "link_basis": "direct",
+      "revision_need": "review_required",
+      "reviewer_function": "design",
+      "rationale": "The bearing is a direct BOM child of the input-shaft subassembly.",
+      "evidence_refs": ["BOM-005"]
+    },
+    {
+      "record_id": "SA-OUTSHAFT-001",
+      "link_basis": "direct",
+      "revision_need": "review_required",
+      "reviewer_function": "design",
+      "rationale": "The bearing is also a direct BOM child of the output-shaft subassembly, so both usages need review.",
+      "evidence_refs": ["BOM-009"]
+    },
+    {
+      "record_id": "GEARBOX-ASSY-001",
+      "link_basis": "derived",
+      "revision_need": "review_required",
+      "reviewer_function": "design",
+      "rationale": "The standard gearbox contains the bearing through its input- and output-shaft subassemblies.",
+      "evidence_refs": ["BOM-002", "BOM-005", "BOM-006", "BOM-009"]
+    },
+    {
+      "record_id": "GEARBOX-ASSY-002",
+      "link_basis": "derived",
+      "revision_need": "review_required",
+      "reviewer_function": "design",
+      "rationale": "The heavy-duty gearbox contains the bearing through its input- and output-shaft subassemblies.",
+      "evidence_refs": ["BOM-012", "BOM-005", "BOM-013", "BOM-009"]
+    },
+    {
+      "record_id": "CFG-STD-001",
+      "link_basis": "derived",
+      "revision_need": "review_required",
+      "reviewer_function": "procurement_supplier",
+      "rationale": "The standard configuration includes the bearing revision and its gearbox structure, so its supplier applicability must be reviewed.",
+      "evidence_refs": ["configuration_items.csv: CFG-STD-001", "BOM-005", "BOM-009"]
+    },
+    {
+      "record_id": "CFG-HD-001",
+      "link_basis": "derived",
+      "revision_need": "review_required",
+      "reviewer_function": "procurement_supplier",
+      "rationale": "The heavy-duty configuration root contains the subassemblies that use the bearing; the impact follows the BOM path even though the flattened membership CSV does not list the nested bearing revision.",
+      "evidence_refs": ["configuration_items.csv: CFG-HD-001", "BOM-012", "BOM-005", "BOM-013", "BOM-009"]
+    },
+    {
+      "record_id": "WI-ASSY-001",
+      "link_basis": "conditional",
+      "revision_need": "review_required",
+      "reviewer_function": "manufacturing",
+      "rationale": "The assembly work instruction may contain supplier-specific receiving or assembly instructions, but it has no stored relationship to the bearing.",
+      "evidence_refs": []
+    }
+  ],
+  "borderline_rationale": [
+    "The current and proposed supplier, rationale, and effectivity are intentionally unspecified; the ECR remains in NeedsClarification. The listed supplier records are candidates to verify, not an assertion that either is the proposed source.",
+    "Both subassemblies and gearbox variants are included because the bearing appears under both shaft subassemblies in the BOM. Configuration impact is derived from the configuration roots and BOM paths; no supplier interchangeability is assumed.",
+    "Design review is included for the affected assembly contexts because the source explicitly calls out possible interchangeability review when evidence is incomplete. Procurement/supplier and quality reviews remain required by the scenario."
+  ]
+}

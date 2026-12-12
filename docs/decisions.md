@@ -218,6 +218,10 @@ The holdout measures whether policy generalizes beyond the three primary scenari
 
 The untuned baseline misses `SUP-CAST-001` on ECR-024 and `SPEC-MAT-STL-002` on ECR-031 because neither is reached by a stored dependency or the current general rules. The policy produces extra where-used findings for ECR-031 and ECR-038, and its supplier-change parent classifications and reviewer routes disagree with parts of the ECR-037 labels. The supplier-change absence rule also flags the changed bearing as a conditional design review. These are policy/label questions for later error analysis; no labels or policy rules were changed to improve today's scores.
 
+### Post-run owner review (2026-12-12)
+
+The detailed classification is recorded in `docs/evidence/week2/impact_error_analysis.md`. The review identified two ECR-037 BOM-parent `link_basis` labels that contradicted the documented definition of `derived`; a dated erratum corrects those two values, preserves the original label, and reports original and corrected scores separately. The review also records one engine bug (unconstrained work-instruction candidate selection) and the remaining policy-scope/routing gaps. No policy rules or ECR-038 holdout labels were changed.
+
 ## Record template
 
 ### ADR-NNN: <short title>

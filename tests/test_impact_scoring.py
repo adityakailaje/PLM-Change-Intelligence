@@ -1,9 +1,21 @@
-from scripts.score_impacts import base_id, prf, score
+from pathlib import Path
+
+from scripts.score_impacts import _label_path, base_id, prf, score
 
 
 def test_base_id_normalizes_revision_suffix_only() -> None:
     assert base_id("GBX-HSG-001.B") == "GBX-HSG-001"
     assert base_id("VND-001") == "VND-001"
+
+
+def test_original_scorecard_uses_archived_label_after_errata() -> None:
+    current_label = Path("data/change_scenarios/expected_impacts/ECR-037.json")
+    archived_label = _label_path(current_label, "original")
+
+    assert archived_label == Path(
+        "docs/evidence/week2/label_versions/original/ECR-037.json"
+    )
+    assert _label_path(current_label, "corrected") == current_label
 
 
 def test_prf_uses_n_a_for_undefined_ratios() -> None:

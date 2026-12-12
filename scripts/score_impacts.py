@@ -7,7 +7,7 @@ import json
 from datetime import date
 from pathlib import Path
 from statistics import mean
-from typing import Any
+from typing import Any, Literal
 
 from app.graph_engine.impact import analyse_change
 from app.graph_engine.policy import DEFAULT_POLICY_PATH, load_impact_policy
@@ -16,6 +16,9 @@ from scripts.scenario_inputs import load_scenario_input
 
 DEFAULT_AS_OF = date(2026, 6, 1)
 LABEL_DIRECTORY = Path("data/change_scenarios/expected_impacts")
+ORIGINAL_LABEL_OVERRIDES = {
+    "ECR-037": Path("docs/evidence/week2/label_versions/original/ECR-037.json")
+}
 
 
 def base_id(record_id: str) -> str:
@@ -106,19 +109,35 @@ def _load_label(path: Path) -> dict[str, Any]:
     return label
 
 
+def _label_path(path: Path, label_version: Literal["original", "corrected"]) -> Path:
+    if label_version == "original":
+        return ORIGINAL_LABEL_OVERRIDES.get(path.stem, path)
+    return path
+
+
 def _scorecard_markdown(
     rows: list[tuple[str, dict[str, Any]]],
     *,
     as_of: date,
     snapshot_hash: str,
     policy_hash: str,
+    label_version: Literal["original", "corrected"],
 ) -> str:
     output = [
-        "# Raw Impact Scorecard",
+        (
+            "# Raw Impact Scorecard"
+            if label_version == "original"
+            else "# Impact Scorecard Against Corrected Labels"
+        ),
         "",
-        "These scores use the frozen labels without policy tuning. Record IDs are normalized to their base IDs. `n/a` means the ratio denominator is zero, not perfect performance.",
+        (
+            f"These scores use the {label_version} labels without policy tuning. "
+            "Record IDs are normalized to their base IDs. `n/a` means the ratio "
+            "denominator is zero, not perfect performance."
+        ),
         "",
         f"- Analysis date: `{as_of.isoformat()}`",
+        f"- Label set: `{label_version}`",
         f"- Snapshot hash: `{snapshot_hash}`",
         f"- Policy hash: `{policy_hash}`",
         "",
@@ -217,14 +236,22 @@ def _scorecard_markdown(
             f"- False positives: {', '.join(sorted(found_ids - expected_ids)) or 'none'}"
         )
         output.append("")
-    output.append(
-        "This is the raw baseline; any later label correction must be recorded in `docs/label_errata.md` and scored both before and after errata."
-    )
+    if label_version == "original":
+        output.append(
+            "This is the original-label raw baseline. Any later correction must be recorded in `docs/label_errata.md` and scored separately."
+        )
+    else:
+        output.append(
+            "This corrected-label comparison must be read alongside the original-label raw baseline."
+        )
     return "\n".join(output) + "\n"
 
 
 def calculate_scorecard(
-    *, as_of: date = DEFAULT_AS_OF, policy_path: Path = DEFAULT_POLICY_PATH
+    *,
+    as_of: date = DEFAULT_AS_OF,
+    policy_path: Path = DEFAULT_POLICY_PATH,
+    label_version: Literal["original", "corrected"] = "original",
 ) -> str:
     labels = sorted(LABEL_DIRECTORY.glob("ECR-*.json"))
     if not labels:
@@ -233,6 +260,7 @@ def calculate_scorecard(
     scored: list[tuple[str, dict[str, Any]]] = []
     with clean_seed_graph() as (snapshot, graph):
         for label_path in labels:
+            label_path = _label_path(label_path, label_version)
             label = _load_label(label_path)
             scenario_id = str(label["ecr_id"])
             change = load_scenario_input(scenario_id, snapshot, as_of)
@@ -244,6 +272,7 @@ def calculate_scorecard(
         as_of=as_of,
         snapshot_hash=snapshot_hash,
         policy_hash=policy.policy_hash,
+        label_version=label_version,
     )
 
 
@@ -255,9 +284,15 @@ def main() -> None:
         default=DEFAULT_AS_OF,
         help="analysis date in YYYY-MM-DD format (default: 2026-06-01)",
     )
+    parser.add_argument(
+        "--label-version",
+        choices=("original", "corrected"),
+        default="original",
+        help="score against the frozen original labels or current corrected labels",
+    )
     parser.add_argument("--output", type=Path, default=Path("docs/evidence/week2/impact_scorecard_raw.md"))
     args = parser.parse_args()
-    report = calculate_scorecard(as_of=args.as_of)
+    report = calculate_scorecard(as_of=args.as_of, label_version=args.label_version)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(report, encoding="utf-8")
     print(report, end="")
