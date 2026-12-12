@@ -16,14 +16,27 @@ from app.database.models import (
     Item,
     ItemRevision,
     LifecycleState,
+    ProductConfiguration,
     Relationship,
+    Supplier,
+    SupplierPart,
 )
+from app.plm.adapter import PLMAdapter
 from app.schemas.plm import (
     BOMLineOut,
+    DocumentRevisionOut,
     ItemOut,
     ItemRevisionOut,
     RelatedRecordOut,
     WhereUsedOut,
+)
+from app.schemas.snapshot import (
+    PLMSnapshot,
+    SnapshotBOMLine,
+    SnapshotConfiguration,
+    SnapshotRelationship,
+    SnapshotSupplier,
+    SnapshotSupplierPart,
 )
 
 MAX_BOM_DEPTH = 32
@@ -67,7 +80,7 @@ def _state_value(state: LifecycleState | str) -> str:
     return state.value if isinstance(state, LifecycleState) else state
 
 
-class MockPLMAdapter:
+class MockPLMAdapter(PLMAdapter):
     """Read-only PLM implementation backed by the local SQLAlchemy session factory."""
 
     def __init__(self, session_factory: sessionmaker[Session] = SessionFactory) -> None:
@@ -137,6 +150,61 @@ class MockPLMAdapter:
                 .order_by(ItemRevision.revision_code)
             ).all()
             return [ItemRevisionOut.model_validate(row) for row in revisions]
+
+    def get_snapshot(self) -> PLMSnapshot:
+        with self._session_factory() as session:
+            item_revisions = session.scalars(
+                select(ItemRevision).order_by(ItemRevision.item_revision_id)
+            ).all()
+            document_revisions = session.scalars(
+                select(DocumentRevision).order_by(
+                    DocumentRevision.document_revision_id
+                )
+            ).all()
+            bom_lines = session.scalars(
+                select(BOMLine).order_by(BOMLine.bom_line_id)
+            ).all()
+            relationships = session.scalars(
+                select(Relationship).order_by(Relationship.relationship_id)
+            ).all()
+            suppliers = session.scalars(
+                select(Supplier).order_by(Supplier.supplier_id)
+            ).all()
+            supplier_parts = session.scalars(
+                select(SupplierPart).order_by(
+                    SupplierPart.supplier_id,
+                    SupplierPart.item_id,
+                    SupplierPart.valid_from,
+                )
+            ).all()
+            configurations = session.scalars(
+                select(ProductConfiguration).order_by(ProductConfiguration.config_id)
+            ).all()
+            return PLMSnapshot(
+                item_revisions=[
+                    ItemRevisionOut.model_validate(row) for row in item_revisions
+                ],
+                document_revisions=[
+                    DocumentRevisionOut.model_validate(row)
+                    for row in document_revisions
+                ],
+                bom_lines=[
+                    SnapshotBOMLine.model_validate(row) for row in bom_lines
+                ],
+                relationships=[
+                    SnapshotRelationship.model_validate(row) for row in relationships
+                ],
+                suppliers=[
+                    SnapshotSupplier.model_validate(row) for row in suppliers
+                ],
+                supplier_parts=[
+                    SnapshotSupplierPart.model_validate(row) for row in supplier_parts
+                ],
+                configurations=[
+                    SnapshotConfiguration.model_validate(row)
+                    for row in configurations
+                ],
+            )
 
     def get_bom(
         self,

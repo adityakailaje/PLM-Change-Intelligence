@@ -3,11 +3,11 @@ from decimal import Decimal
 
 import pytest
 from pydantic import ValidationError
-from sqlalchemy import create_engine, event, inspect, text
+from sqlalchemy import UniqueConstraint, create_engine, event, inspect, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.database.connection import configure_sqlite_connection
+from app.database.connection import configure_sqlite_connection, create_sqlite_engine
 from app.database.models import (
     Base,
     BOMLine,
@@ -19,7 +19,7 @@ from app.database.models import (
     ItemRevision,
     LifecycleState,
 )
-from app.schemas.plm import ItemOut
+from app.schemas.plm import BOMLineOut, ItemOut
 
 
 def test_init_db_rebuilds_schema(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -33,6 +33,29 @@ def test_init_db_rebuilds_schema(monkeypatch: pytest.MonkeyPatch) -> None:
         Base.metadata.create_all(engine)
         init_db.initialize_database()
         assert set(inspect(engine).get_table_names()) == set(Base.metadata.tables)
+    finally:
+        engine.dispose()
+
+
+def test_init_db_accepts_database_path(tmp_path) -> None:
+    from app.database.init_db import initialize_database
+
+    database_path = tmp_path / "nested" / "initialized.db"
+    initialize_database(database_path=database_path)
+    engine = create_engine(f"sqlite:///{database_path}")
+    event.listen(engine, "connect", configure_sqlite_connection)
+
+    try:
+        assert set(inspect(engine).get_table_names()) == set(Base.metadata.tables)
+    finally:
+        engine.dispose()
+
+
+def test_path_engine_enables_sqlite_foreign_keys(tmp_path) -> None:
+    engine = create_sqlite_engine(tmp_path / "nested" / "foreign-keys.db")
+    try:
+        with engine.connect() as connection:
+            assert connection.scalar(text("PRAGMA foreign_keys")) == 1
     finally:
         engine.dispose()
 
@@ -109,6 +132,13 @@ def test_bom_line_rejects_nonexistent_child_revision(session: Session) -> None:
         session.commit()
 
 
+def test_bom_line_has_no_duplicate_tuple_unique_constraint() -> None:
+    assert not any(
+        isinstance(constraint, UniqueConstraint)
+        for constraint in BOMLine.__table__.constraints
+    )
+
+
 def test_bom_line_rejects_zero_quantity(session: Session) -> None:
     _insert_item_and_revision(session)
     session.add(
@@ -140,6 +170,20 @@ def test_bom_line_rejects_zero_quantity(session: Session) -> None:
     )
     with pytest.raises(IntegrityError):
         session.commit()
+
+
+@pytest.mark.parametrize("quantity", [Decimal(0), Decimal(-1)])
+def test_bom_line_read_model_allows_invalid_quantity_for_validation(
+    quantity: Decimal,
+) -> None:
+    row = BOMLineOut(
+        bom_line_id="BOM-001",
+        parent_item_revision_id="GEARBOX-ASSY-001.A",
+        child_item_revision_id="GBX-HSG-001.A",
+        quantity=quantity,
+    )
+
+    assert row.quantity == quantity
 
 
 def test_released_document_revision_may_omit_issue_date(session: Session) -> None:

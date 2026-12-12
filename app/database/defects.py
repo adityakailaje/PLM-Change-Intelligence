@@ -6,6 +6,8 @@ import csv
 import sqlite3
 from pathlib import Path
 
+from app.database.connection import DATABASE_PATH
+
 DEFECT_TABLES: tuple[tuple[str, str, tuple[str, ...]], ...] = (
     (
         "01_items.csv",
@@ -96,10 +98,13 @@ def _read_rows(
 
 
 def load_defects(
-    database_path: Path = Path("data/ecia.db"),
+    database_path: str | Path | None = None,
     folder: Path = Path("data/seed/defects"),
 ) -> dict[str, int]:
     """Apply fixture CSVs while relaxing constraints only on this connection."""
+    target_path = Path(database_path) if database_path is not None else DATABASE_PATH
+    if str(target_path) == ":memory:":
+        raise DefectLoadError("defect overlay requires a file-backed SQLite database")
     if not folder.is_dir():
         raise DefectLoadError(f"{folder}: defect fixture directory does not exist")
     prepared = [
@@ -107,10 +112,10 @@ def load_defects(
         for filename, table, fields in DEFECT_TABLES
     ]
     try:
-        connection = sqlite3.connect(str(database_path))
+        connection = sqlite3.connect(str(target_path))
     except sqlite3.Error as exc:
         raise DefectLoadError(
-            f"cannot open SQLite database {database_path}: {exc}"
+            f"cannot open SQLite database {target_path}: {exc}"
         ) from exc
 
     counts: dict[str, int] = {}

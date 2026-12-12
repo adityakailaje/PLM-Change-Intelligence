@@ -141,14 +141,6 @@ class BOMLineOut(ReadModel):
     def validate_item_revision_ids(cls, value: str, info: Any) -> str:
         return _validate_id(value, ITEM_REVISION_ID_PATTERN, info.field_name)
 
-    @field_validator("quantity")
-    @classmethod
-    def validate_quantity(cls, value: Decimal) -> Decimal:
-        if value <= 0:
-            raise ValueError("quantity must be greater than zero")
-        return value
-
-
 class DocumentRevisionOut(ReadModel):
     document_revision_id: str
     document_id: str

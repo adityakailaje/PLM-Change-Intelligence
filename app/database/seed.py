@@ -13,7 +13,7 @@ from sqlalchemy.engine import Engine
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, sessionmaker
 
-from app.database.connection import engine
+from app.database.connection import create_sqlite_engine, engine
 from app.database.defects import DefectLoadError, load_defects
 from app.database.init_db import initialize_database
 from app.database.models import (
@@ -173,9 +173,13 @@ def _load_rows(
 
 def seed_database(
     seed_dir: Path = DEFAULT_SEED_DIR,
-    database_engine: Engine = engine,
+    database_engine: Engine | None = None,
+    *,
+    database_path: str | Path | None = None,
 ) -> dict[str, int]:
     """Validate all CSV data, rebuild the schema, and load records in FK order."""
+    if database_engine is not None and database_path is not None:
+        raise ValueError("provide either database_engine or database_path, not both")
     prepared = {
         spec.filename: (
             _read_csv(seed_dir / spec.filename, spec.schema)
@@ -206,18 +210,31 @@ def seed_database(
                 f"users.csv:{row_number}: role_id {user.role_id!r} is missing from roles.csv"
             )
 
-    initialize_database(database_engine)
-    counts: dict[str, int] = {}
-    factory = sessionmaker(
-        bind=database_engine, autoflush=False, expire_on_commit=False
-    )
-    with factory.begin() as session:
-        for spec in SEED_SPECS:
-            rows = prepared[spec.filename]
-            _load_rows(session, spec, rows)
-            counts[spec.table_name] = counts.get(spec.table_name, 0) + len(rows)
-        counts["roles_catalog"] = len(role_rows)
-    return counts
+    if database_engine is not None:
+        target_engine = database_engine
+        owns_engine = False
+    elif database_path is not None:
+        target_engine = create_sqlite_engine(database_path)
+        owns_engine = True
+    else:
+        target_engine = engine
+        owns_engine = False
+    try:
+        initialize_database(database_engine=target_engine)
+        counts: dict[str, int] = {}
+        factory = sessionmaker(
+            bind=target_engine, autoflush=False, expire_on_commit=False
+        )
+        with factory.begin() as session:
+            for spec in SEED_SPECS:
+                rows = prepared[spec.filename]
+                _load_rows(session, spec, rows)
+                counts[spec.table_name] = counts.get(spec.table_name, 0) + len(rows)
+            counts["roles_catalog"] = len(role_rows)
+        return counts
+    finally:
+        if owns_engine:
+            target_engine.dispose()
 
 
 def main() -> None:
@@ -229,17 +246,26 @@ def main() -> None:
         action="store_true",
         help="apply the isolated defect fixture after loading the clean seed",
     )
+    parser.add_argument(
+        "--database-path",
+        type=Path,
+        help="SQLite database file path (defaults to ECIA_DB_PATH or data/ecia.db)",
+    )
     args = parser.parse_args()
     try:
-        counts = seed_database()
+        counts = seed_database(database_path=args.database_path)
         if args.with_defects:
-            database_path = engine.url.database
-            if database_path is None:
+            selected_database_path = (
+                args.database_path
+                if args.database_path is not None
+                else engine.url.database
+            )
+            if selected_database_path is None:
                 raise SeedLoadError(
                     "defect overlay requires a file-backed SQLite database"
                 )
             defect_counts = load_defects(
-                Path(database_path), DEFAULT_SEED_DIR / "defects"
+                Path(selected_database_path), DEFAULT_SEED_DIR / "defects"
             )
             counts.update(
                 {f"defect_{name}": count for name, count in defect_counts.items()}

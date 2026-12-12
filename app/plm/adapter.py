@@ -13,6 +13,7 @@ from app.schemas.plm import (
     RelatedRecordOut,
     WhereUsedOut,
 )
+from app.schemas.snapshot import PLMSnapshot
 
 
 class PLMAdapter(ABC):
@@ -34,6 +35,10 @@ class PLMAdapter(ABC):
     @abstractmethod
     def list_revisions(self, item_id: str) -> list[ItemRevisionOut]:
         """Return all revisions belonging to one item."""
+
+    @abstractmethod
+    def get_snapshot(self) -> PLMSnapshot:
+        """Return a consistent, read-only snapshot of graph source rows."""
 
     @abstractmethod
     def get_bom(

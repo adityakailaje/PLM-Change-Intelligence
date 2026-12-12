@@ -142,6 +142,44 @@ Store parent-child BOM structure only in `BOMLine`. Store other typed links in `
 
 Design and other document links retain revision-specific traceability, while BOM traversal has one authoritative source. Validation must enforce the allowed relationship types, endpoint kinds, and document prefixes. Consumers can distinguish explicitly stored links from derived links and rule-generated recommendations by provenance.
 
+## Week 2 ADR Numbering Note
+
+The Week 2 plan assigns ADR-006 through ADR-010 to new decisions, but the committed Week 1 decision log already uses ADR-006 through ADR-008 for configuration membership, supplier-part records and revision-level relationships. This log is append-only, so those accepted decisions keep their IDs. The Day 8 snapshot and determinism decisions are ADR-009 and ADR-010; subsequent Week 2 decisions must use the next unused IDs rather than duplicate or rewrite records.
+
+## ADR-009: Build the Dependency Graph from a PLM Snapshot
+
+- Status: Accepted
+- Date: 2026-12-12
+
+### Context
+
+Graph construction needs all source rows in one adapter-level read without coupling graph logic to SQLAlchemy or persisting a second, potentially stale representation of PLM data.
+
+### Decision
+
+Add `get_snapshot()` as an additive adapter read operation. The graph is rebuilt in memory from the Pydantic `PLMSnapshot`; it is not persisted. Graph nodes use revision-level item and document IDs. `SupplierPart` remains an item-level lookup, not a graph edge. Missing edge endpoints become explicit placeholder nodes with `exists=False`.
+
+### Consequences
+
+Graph code can be tested independently from storage and vendor adapters. Snapshot rows provide a single, auditable input for the graph. The adapter contract gains one read method; existing operations remain unchanged.
+
+## ADR-010: Make Snapshot Hashing and Graph Construction Deterministic
+
+- Status: Accepted
+- Date: 2026-12-12
+
+### Context
+
+Impact and validation outputs must be reproducible from the same PLM data, independent of query iteration order.
+
+### Decision
+
+Sort source rows by primary key, use canonical JSON with sorted keys for the SHA-256 snapshot hash, and insert nodes and edges in stable order. The hash covers snapshot data only, not an `as_of` date. Preserve parallel edges by using each BOM-line or relationship row ID as its NetworkX edge key. Graph operations will receive dates explicitly and must not consult wall-clock time.
+
+### Consequences
+
+The same stored rows yield a stable snapshot hash and sorted graph representation. Row identity is retained even when multiple BOM lines share endpoints. Date-specific graph behavior remains an explicit input to later traversal and policy logic.
+
 ## Record template
 
 ### ADR-NNN: <short title>

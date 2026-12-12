@@ -51,6 +51,8 @@ Open [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs). In a second termi
 
 Use `python -m app.database.seed --with-defects` only when testing the isolated validation fixture. It rebuilds the database and adds deliberately invalid records. Run the normal seed command again to restore the clean database.
 
+For isolated databases, pass `--database-path path-to-your-sqlite-file` to `python -m app.database.init_db` and `python -m app.database.seed`; the seed command also accepts `--with-defects`. Alternatively, set `ECIA_DB_PATH` before running the commands to change the default database location.
+
 ## API
 
 - `GET /health`
