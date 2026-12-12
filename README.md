@@ -92,4 +92,4 @@ requirements-lock.txt   Resolved dependency versions
 
 ## Status
 
-Week 1 provides constraint-enforcing SQLAlchemy models and SQLite setup, Pydantic read models, deterministic clean and defect seeding, a read-only PLM adapter, and FastAPI read endpoints. The expected-impact labels and defect manifest are authored evaluation ground truth; review and freeze them according to `docs/evaluation_protocol.md` before detector development.
+Week 2 adds deterministic PLM graph traversal, impact analysis, static validation, scoped readiness, and reproducible evaluation scorecards. The synthetic expected-impact labels and defect manifest are evaluation ground truth; documented corrections are tracked in `docs/label_errata.md`. See `docs/week2_results.md` for metrics, error analysis, and known limitations. Week 3 environment checks are documented separately; Week 3 application features have not started.
