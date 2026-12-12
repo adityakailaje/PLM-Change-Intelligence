@@ -2,6 +2,7 @@
 
 Additional validation and boundary-case scenarios. The three primary scenarios remain `ECR-024`, `ECR-031` and `ECR-037`; these additional IDs do not add seed records or invent PLM record IDs.
 
+- `ECR-038` - Input gear face-width change; Week 2 impact holdout labelled before the impact policy was written.
 - `ECR-901` - Unknown or ambiguous part identifier; request clarification instead of fuzzy-matching or inventing an item (Section 7.4; TC-04).
 - `ECR-902` - Missing change reason; pause for clarification before impact analysis (Section 7.4; TC-05).
 - `ECR-903` - Obsolete drawing linked to a current product revision; flag the revision inconsistency (Section 7.4; TC-07).

@@ -1,0 +1,93 @@
+{
+  "ecr_id": "ECR-038",
+  "target": "GEAR-INPUT-001.A",
+  "labelled_by": "Aditya",
+  "labelled_on": "2026-12-12",
+  "expected": [
+    {
+      "record_id": "CAD-GIN-001",
+      "link_basis": "direct",
+      "revision_need": "confirmed",
+      "reviewer_function": "design",
+      "rationale": "The input gear's stored CAD link is the design definition for the changed face width and must be updated to represent the proposed geometry.",
+      "evidence_refs": ["REL-008"]
+    },
+    {
+      "record_id": "DRW-GIN-001",
+      "link_basis": "direct",
+      "revision_need": "confirmed",
+      "reviewer_function": "design",
+      "rationale": "The controlled input gear drawing must be reviewed and updated to reflect the proposed face-width dimension.",
+      "evidence_refs": ["REL-009"]
+    },
+    {
+      "record_id": "PP-GEAR-001",
+      "link_basis": "direct",
+      "revision_need": "review_required",
+      "reviewer_function": "manufacturing",
+      "rationale": "The stored gear process-plan link is direct; manufacturing must determine whether the changed face width affects machining or process controls.",
+      "evidence_refs": ["REL-012"]
+    },
+    {
+      "record_id": "IP-GIN-001",
+      "link_basis": "direct",
+      "revision_need": "review_required",
+      "reviewer_function": "quality",
+      "rationale": "The linked inspection plan must be reviewed to confirm measurement methods and acceptance criteria cover the changed dimension.",
+      "evidence_refs": ["REL-013"]
+    },
+    {
+      "record_id": "SA-INSHAFT-001",
+      "link_basis": "derived",
+      "revision_need": "review_required",
+      "reviewer_function": "design",
+      "rationale": "The input gear is a child of the input-shaft subassembly, so its fit and assembly context must be reviewed.",
+      "evidence_refs": ["BOM-004"]
+    },
+    {
+      "record_id": "GEARBOX-ASSY-001",
+      "link_basis": "derived",
+      "revision_need": "review_required",
+      "reviewer_function": "design",
+      "rationale": "The standard gearbox contains the input gear through its input-shaft subassembly and must be assessed for the geometry change.",
+      "evidence_refs": ["BOM-002", "BOM-004"]
+    },
+    {
+      "record_id": "GEARBOX-ASSY-002",
+      "link_basis": "derived",
+      "revision_need": "review_required",
+      "reviewer_function": "design",
+      "rationale": "The heavy-duty gearbox also contains the input gear through its input-shaft subassembly and must be assessed.",
+      "evidence_refs": ["BOM-012", "BOM-004"]
+    },
+    {
+      "record_id": "CFG-STD-001",
+      "link_basis": "derived",
+      "revision_need": "review_required",
+      "reviewer_function": "design",
+      "rationale": "The standard configuration includes the input gear revision and is in scope for the requested production effectivity.",
+      "evidence_refs": ["configuration_items.csv: CFG-STD-001", "BOM-002", "BOM-004"]
+    },
+    {
+      "record_id": "CFG-HD-001",
+      "link_basis": "derived",
+      "revision_need": "review_required",
+      "reviewer_function": "design",
+      "rationale": "The heavy-duty configuration includes the input gear through the gearbox BOM and must be assessed alongside the standard configuration.",
+      "evidence_refs": ["configuration_items.csv: CFG-HD-001", "BOM-012", "BOM-004"]
+    },
+    {
+      "record_id": "WI-ASSY-001",
+      "link_basis": "conditional",
+      "revision_need": "review_required",
+      "reviewer_function": "manufacturing",
+      "rationale": "The assembly work instruction may encode fit or installation steps affected by the changed gear geometry, but no stored relationship links it to this gear.",
+      "evidence_refs": []
+    }
+  ],
+  "borderline_rationale": [
+    "The direct CAD and drawing records are expected to change to represent the new dimension. The process plan and inspection plan require review, but the label does not assume either must be revised.",
+    "Both gearbox variants and configurations are included because the input gear's subassembly appears in both BOMs. These are structural impacts, not approval of the proposed change.",
+    "Material, heat-treatment, supplier and validation records are not included: the request changes only face width, and no evidence establishes that those records are affected. The assembly work instruction remains conditional because the geometry could affect fit or installation."
+  ]
+}
