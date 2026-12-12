@@ -1,0 +1,225 @@
+<!doctype html><meta charset=utf-8><style>body{font:14px/1.55 system-ui,sans-serif;max-width:1180px;margin:36px auto;padding:0 28px;color:#202936}h1,h2{color:#164e63}table{border-collapse:collapse;width:100%;margin:16px 0}td,th{border:1px solid #cbd5e1;padding:7px 10px;text-align:left}th{background:#e0f2fe}code{background:#f1f5f9;padding:2px 4px;border-radius:3px}li{margin:4px 0}</style><h1>Impact Scorecard Against Corrected Labels</h1>
+<p>These scores use the corrected labels without policy tuning. Record IDs are normalized to their base IDs. <code>n/a</code> means the ratio denominator is zero, not perfect performance.</p>
+<ul>
+<li>Analysis date: <code>2026-06-01</code></li>
+<li>Label set: <code>corrected</code></li>
+<li>Snapshot hash: <code>1be18a2de063e4e60481adb47d5138357c7cfe7a90637a9281ad97e60289ff56</code></li>
+<li>Policy hash: <code>a3be1c54a6607062b85f4f3e89b5a19f0cc1796715c0618a165242b48c49d3b5</code></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Scope</th>
+<th style="text-align:right">TP</th>
+<th style="text-align:right">FP</th>
+<th style="text-align:right">FN</th>
+<th style="text-align:right">Precision</th>
+<th style="text-align:right">Recall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ECR-024</td>
+<td>all</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1.000</td>
+<td style="text-align:right">0.923</td>
+</tr>
+<tr>
+<td>ECR-024</td>
+<td>confirmed</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1.000</td>
+<td style="text-align:right">1.000</td>
+</tr>
+<tr>
+<td>ECR-024</td>
+<td>conditional</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1.000</td>
+<td style="text-align:right">0.500</td>
+</tr>
+<tr>
+<td>ECR-031</td>
+<td>all</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1.000</td>
+<td style="text-align:right">0.875</td>
+</tr>
+<tr>
+<td>ECR-031</td>
+<td>confirmed</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1.000</td>
+<td style="text-align:right">1.000</td>
+</tr>
+<tr>
+<td>ECR-031</td>
+<td>conditional</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">n/a</td>
+<td style="text-align:right">0.000</td>
+</tr>
+<tr>
+<td>ECR-037</td>
+<td>all</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1.000</td>
+<td style="text-align:right">1.000</td>
+</tr>
+<tr>
+<td>ECR-037</td>
+<td>confirmed</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1.000</td>
+<td style="text-align:right">1.000</td>
+</tr>
+<tr>
+<td>ECR-037</td>
+<td>conditional</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1.000</td>
+<td style="text-align:right">1.000</td>
+</tr>
+<tr>
+<td>ECR-038</td>
+<td>all</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0.833</td>
+<td style="text-align:right">1.000</td>
+</tr>
+<tr>
+<td>ECR-038</td>
+<td>confirmed</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0.818</td>
+<td style="text-align:right">1.000</td>
+</tr>
+<tr>
+<td>ECR-038</td>
+<td>conditional</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1.000</td>
+<td style="text-align:right">1.000</td>
+</tr>
+</tbody>
+</table>
+<h2>Pooled and Per-Scenario Mean</h2>
+<table>
+<thead>
+<tr>
+<th>Scope</th>
+<th style="text-align:right">Pooled TP</th>
+<th style="text-align:right">Pooled FP</th>
+<th style="text-align:right">Pooled FN</th>
+<th style="text-align:right">Pooled Precision</th>
+<th style="text-align:right">Pooled Recall</th>
+<th style="text-align:right">Mean Scenario Precision</th>
+<th style="text-align:right">Mean Scenario Recall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>all</td>
+<td style="text-align:right">41</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0.953</td>
+<td style="text-align:right">0.953</td>
+<td style="text-align:right">0.958</td>
+<td style="text-align:right">0.950</td>
+</tr>
+<tr>
+<td>confirmed</td>
+<td style="text-align:right">38</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0.950</td>
+<td style="text-align:right">1.000</td>
+<td style="text-align:right">0.955</td>
+<td style="text-align:right">1.000</td>
+</tr>
+<tr>
+<td>conditional</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1.000</td>
+<td style="text-align:right">0.600</td>
+<td style="text-align:right">1.000</td>
+<td style="text-align:right">0.625</td>
+</tr>
+</tbody>
+</table>
+<h2>Attribute Agreement on True Positives</h2>
+<h3>ECR-024</h3>
+<ul>
+<li>link_basis: 12/12 (1.000)</li>
+<li>revision_need: 12/12 (1.000)</li>
+<li>reviewer_function: 12/12 (1.000)</li>
+</ul>
+<h3>ECR-031</h3>
+<ul>
+<li>link_basis: 7/7 (1.000)</li>
+<li>revision_need: 7/7 (1.000)</li>
+<li>reviewer_function: 6/7 (0.857)</li>
+</ul>
+<h3>ECR-037</h3>
+<ul>
+<li>link_basis: 12/12 (1.000)</li>
+<li>revision_need: 12/12 (1.000)</li>
+<li>reviewer_function: 12/12 (1.000)</li>
+</ul>
+<h3>ECR-038</h3>
+<ul>
+<li>link_basis: 10/10 (1.000)</li>
+<li>revision_need: 10/10 (1.000)</li>
+<li>reviewer_function: 10/10 (1.000)</li>
+</ul>
+<h2>Record-Level Differences</h2>
+<h3>ECR-024</h3>
+<ul>
+<li>False negatives: SUP-CAST-001</li>
+<li>False positives: none</li>
+</ul>
+<h3>ECR-031</h3>
+<ul>
+<li>False negatives: SPEC-MAT-STL-002</li>
+<li>False positives: none</li>
+</ul>
+<h3>ECR-037</h3>
+<ul>
+<li>False negatives: none</li>
+<li>False positives: none</li>
+</ul>
+<h3>ECR-038</h3>
+<ul>
+<li>False negatives: none</li>
+<li>False positives: SPEC-HT-001, SPEC-MAT-STL-001</li>
+</ul>
+<p>This corrected-label comparison uses the checked-in impact policy. Read it alongside the original-label raw baseline; ECR-038 was held out from policy changes.</p>

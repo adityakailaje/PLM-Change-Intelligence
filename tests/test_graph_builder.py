@@ -106,6 +106,23 @@ def test_mermaid_neighborhood_is_deterministic(clean_database_path) -> None:
     assert "contains" in first
 
 
+def test_mermaid_renders_placeholder_nodes_and_validates_inputs(
+    defect_graph,
+) -> None:
+    import pytest
+
+    rendered = to_mermaid(defect_graph, "GEARBOX-ASSY-900.A", depth=1)
+
+    assert "PART-GHOST-999" in rendered
+    assert "classDef missing" in rendered
+
+    with pytest.raises(KeyError):
+        to_mermaid(defect_graph, "NO-SUCH-NODE.A", depth=1)
+
+    with pytest.raises(ValueError, match="depth"):
+        to_mermaid(defect_graph, "GEARBOX-ASSY-900.A", depth=-1)
+
+
 def test_defect_fixture_record_ids_match_registered_id_patterns() -> None:
     patterns = tuple(RECORD_ID_PATTERNS.values())
     fixture_ids: set[str] = set()

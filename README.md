@@ -60,6 +60,8 @@ Run an impact report for a documented ECR scenario against the clean synthetic s
 ```powershell
 python -m scripts.run_scenario ECR-024
 python -m scripts.score_impacts
+python -m scripts.score_impacts --label-version corrected --output docs/evidence/week2/impact_scorecard_final.md
+python -m scripts.score_validation
 ```
 
 Impact policy is loaded from `data/config/impact_policy.yaml`. The application engine does not read expected-impact labels; only the scoring script reads `data/change_scenarios/expected_impacts/`.
@@ -70,10 +72,11 @@ Impact policy is loaded from `data/config/impact_policy.yaml`. The application e
 - `GET /items/{item_id}`
 - `GET /items/{item_id}/revisions`
 - `GET /items/{item_id}/bom?levels=1|all&as_of=YYYY-MM-DD`
-- `GET /items/{item_id}/where-used?as_of=YYYY-MM-DD`
+- `GET /items/{item_id}/where-used?levels=1|all&as_of=YYYY-MM-DD`
+- `GET /validation/static-report?as_of=YYYY-MM-DD`
 - `GET /items/{item_id}/documents?as_of=YYYY-MM-DD`
 
-When omitted, `as_of` defaults to the current date. Provide a fixed date for reproducible historical queries. Unknown records return a structured 404; a detected BOM cycle returns 409 and includes its cycle path. This Week 1 mock adapter is read-only; change-record writes are not implemented.
+When omitted, `as_of` defaults to the current date. Provide a fixed date for reproducible historical queries. Unknown records return a structured 404; a detected BOM cycle returns 409 and includes its cycle path. The mock adapter is read-only; change-record writes are not implemented.
 
 ## Repository layout
 

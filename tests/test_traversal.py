@@ -193,3 +193,64 @@ def test_defect_bom_cycle_is_data_and_matches_adapter_cycle(
 
 def test_clean_bom_has_no_cycles(clean_database_path) -> None:
     assert bom_cycles(_read_graph(clean_database_path)) == []
+
+
+def test_traversal_validates_roots_bounds_and_inactive_configurations(
+    clean_graph,
+) -> None:
+    with pytest.raises(KeyError):
+        explode(clean_graph, "MISSING-NODE.A", as_of=AS_OF)
+    with pytest.raises(ValueError, match="max_depth"):
+        explode(clean_graph, "GEARBOX-ASSY-001.C", as_of=AS_OF, max_depth=0)
+    with pytest.raises(ValueError, match="max_paths"):
+        explode(clean_graph, "GEARBOX-ASSY-001.C", as_of=AS_OF, max_paths=0)
+
+    capped = explode(clean_graph, "GEARBOX-ASSY-001.C", as_of=AS_OF, max_paths=2)
+    assert capped.truncated is True
+    assert len(capped.rows) == 2
+
+    with pytest.raises(KeyError):
+        where_used(clean_graph, "MISSING-NODE.A", as_of=AS_OF)
+    with pytest.raises(ValueError, match="max_depth"):
+        where_used(clean_graph, "GBX-HSG-001.B", as_of=AS_OF, max_depth=0)
+    with pytest.raises(ValueError, match="max_paths"):
+        where_used(clean_graph, "GBX-HSG-001.B", as_of=AS_OF, max_paths=0)
+
+    graph = nx.MultiDiGraph()
+    graph.add_node(
+        "TOP-001.A",
+        kind="item_revision",
+        lifecycle="Superseded",
+        eff=(date(2024, 1, 1), date(2025, 1, 1)),
+        exists=True,
+    )
+    graph.add_node("CFG-OLD-001", kind="configuration", exists=True)
+    graph.add_edge(
+        "CFG-OLD-001",
+        "TOP-001.A",
+        key="TOP:CFG-OLD-001",
+        etype="has_top_item",
+        eff=(date(2024, 1, 1), date(2025, 1, 1)),
+    )
+    graph.add_node("CFG-EXP-001", kind="configuration", exists=True)
+    graph.add_edge(
+        "CFG-EXP-001",
+        "TOP-001.A",
+        key="TOP:CFG-EXP-001",
+        etype="has_top_item",
+        eff=(date(2026, 1, 1), None),
+    )
+
+    assert where_used(graph, "TOP-001.A", as_of=AS_OF) == ([], [])
+
+    cycle_graph = nx.MultiDiGraph()
+    for node in ("A.A", "B.A", "C.A", "D.A"):
+        cycle_graph.add_node(node, kind="item_revision", exists=True)
+    cycle_graph.add_edge("A.A", "B.A", key="BOM-1", etype="contains")
+    cycle_graph.add_edge("B.A", "D.A", key="BOM-2", etype="contains")
+    cycle_graph.add_edge("B.A", "C.A", key="BOM-3", etype="contains")
+    cycle_graph.add_edge("C.A", "A.A", key="BOM-4", etype="contains")
+    cycle_graph.add_edge("D.A", "C.A", key="BOM-5", etype="contains")
+    cycles = bom_cycles(cycle_graph)
+    assert len(cycles) == 1
+    assert cycles[0].members == ("A.A", "B.A", "C.A", "D.A")

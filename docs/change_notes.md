@@ -21,3 +21,32 @@ This note maps the Week 1 plan's F-01 through F-13 findings to the problem-state
 | F-11 | Evaluation protocol and precision/recall | Score confirmed links (`direct` and `derived`) separately from conditional recommendations, report by scenario, and freeze expected labels before detection implementation. See [evaluation_protocol.md](./evaluation_protocol.md). |
 | F-12 | Section 10.4 synthetic-data volumes | Prioritize scenario-critical records, then use deterministic generation for remaining data rather than hand-authoring the full target volume. This is a data-generation task, not a claim that those volumes are already present. |
 | F-13 | Reference [2] bibliographic metadata | Correct the reference to distinguish its May 2021 online publication from its 2022 print publication in *International Journal of Production Research*, volume 60, issue 11, pages 3339-3359. |
+
+## v1.2 - Week 2 Engine and Evaluation
+
+Date: 2026-12-12
+
+The source problem statement containing the detailed C-01 through C-11
+captions is not present in this checkout. Per the repository's no-guessing
+rule, this note preserves the complete requested finding-ID range without
+inventing wording; map the exact captions from the authoritative statement
+before treating these IDs as resolved.
+
+| Finding | v1.2 status |
+| --- | --- |
+| C-01 | TODO: confirm exact source caption and acceptance evidence. |
+| C-02 | TODO: confirm exact source caption and acceptance evidence. |
+| C-03 | TODO: confirm exact source caption and acceptance evidence. |
+| C-04 | TODO: confirm exact source caption and acceptance evidence. |
+| C-05 | TODO: confirm exact source caption and acceptance evidence. |
+| C-06 | TODO: confirm exact source caption and acceptance evidence. |
+| C-07 | TODO: confirm exact source caption and acceptance evidence. |
+| C-08 | Isolated clean and defect database test fixtures are session-scoped and use temporary SQLite files (`tests/conftest.py`). |
+| C-09 | Static defect scoring covers D-01 through D-08; runtime authorization defect D-09 remains deferred to Week 4. |
+| C-10 | TODO: confirm exact source caption and acceptance evidence. |
+| C-11 | TODO: confirm exact source caption and acceptance evidence. |
+
+Week 2 also adds deterministic snapshot-based impact and validation engines,
+canonical regression reports, bounded graph traversal, scoped readiness, and
+two read-only API operations. The final evaluation and known errors are
+recorded in [week2_results.md](./week2_results.md).

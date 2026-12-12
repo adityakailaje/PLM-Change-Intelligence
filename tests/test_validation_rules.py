@@ -750,3 +750,73 @@ def test_qual_stale_plan_flags_older_issue_date_and_accepts_current_plan() -> No
     assert len(issues) == 1
     assert issues[0].severity == Severity.WARN
     assert issues[0].records == ("IP-QAL-001.A", "PART-QAL-001.B", "REL-001")
+
+
+def test_validation_config_and_revision_edge_branches(tmp_path) -> None:
+    from app.validation.engine import rule
+
+    with pytest.raises(ValueError, match="already registered"):
+
+        @rule("BOM-QTY-INVALID", Severity.BLOCK)
+        def _duplicate(_ctx):
+            return []
+
+    bad_configs = [
+        ["not", "a", "dict"],
+        {"rules": "not-a-dict"},
+        {"rules": {"BOM-QTY-INVALID": {"enabled": "yes"}}},
+        {"rules": {"BOM-QTY-INVALID": {"enabled": True, "severity": "CRITICAL"}}},
+        {"rules": {}, "lifecycle_sets": "not-a-dict"},
+        {"rules": {}, "lifecycle_sets": {"unknown_set": ["Released"]}},
+        {"rules": {}, "lifecycle_sets": {"active_parent_states": ["BadState"]}},
+        {"rules": {}, "lifecycle_sets": {"active_parent_states": []}},
+    ]
+    for index, payload in enumerate(bad_configs):
+        path = tmp_path / f"bad_{index}.yaml"
+        path.write_text(yaml.safe_dump(payload), encoding="utf-8")
+        with pytest.raises((ValueError, TypeError)):
+            load_validation_config(path)
+
+    with pytest.raises(ValueError, match="unknown configured validation rule IDs"):
+        run_validation(
+            _context(_snapshot(), config=ValidationConfig(rules={"NOPE": RuleOptions()}))
+        )
+
+    # Dangling endpoints / missing dates / superseded source in revision rules should not crash or misfire.
+    superseded_part = _item_revision("PART-SUP-001", revision="A", lifecycle="Superseded")
+    missing_date_part = _item_revision("PART-NODT-001", revision="A", lifecycle="Released")
+    missing_date_part = missing_date_part.model_copy(update={"released_at": None})
+    undated_plan = _document_revision("IP-NODT-001", revision="A", issue_date=None)
+    snapshot = _snapshot(
+        item_revisions=[superseded_part, missing_date_part],
+        document_revisions=[undated_plan],
+        bom_lines=[
+            _bom_line(
+                "BOM-001", "MISSING-PARENT-001.A", "MISSING-CHILD-001.A"
+            )
+        ],
+        relationships=[
+            _relationship(
+                "DRW-MISSING-001.A",
+                relationship_id="REL-001",
+                source_item_revision_id=superseded_part.item_revision_id,
+            ),
+            _relationship(
+                undated_plan.document_revision_id,
+                relationship_id="REL-002",
+                source_item_revision_id=missing_date_part.item_revision_id,
+                relationship_type="inspected_by",
+            ),
+        ],
+    )
+    issues = run_validation(
+        _context(snapshot),
+        enabled={
+            "REV-OBSOLETE-USE",
+            "REV-UNRELEASED-USE",
+            "REV-DOC-MISMATCH",
+            "EFF-OVERLAP",
+            "QUAL-STALE-PLAN",
+        },
+    )
+    assert issues == []

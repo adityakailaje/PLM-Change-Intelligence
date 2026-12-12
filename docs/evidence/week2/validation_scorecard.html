@@ -1,0 +1,114 @@
+<!doctype html><meta charset=utf-8><style>body{font:14px/1.55 system-ui,sans-serif;max-width:1180px;margin:36px auto;padding:0 28px;color:#202936}h1,h2{color:#164e63}table{border-collapse:collapse;width:100%;margin:16px 0}td,th{border:1px solid #cbd5e1;padding:7px 10px;text-align:left}th{background:#e0f2fe}code{background:#f1f5f9;padding:2px 4px;border-radius:3px}li{margin:4px 0}</style><h1>Validation Defect Manifest Scorecard</h1>
+<ul>
+<li>Analysis date: <code>2026-06-01</code></li>
+<li>Clean snapshot hash: <code>1be18a2de063e4e60481adb47d5138357c7cfe7a90637a9281ad97e60289ff56</code></li>
+<li>Defect snapshot hash: <code>91d79d80fd70d5bd543313efa607ff6d4873a960734edf24c21824d60a870f51</code></li>
+<li>Clean-seed issues: <code>0</code></li>
+<li>Original manifest static defects detected: <code>7 / 8</code> (D-05 misses <code>BOM-907</code> per <code>docs/label_errata.md</code>)</li>
+<li>Errata-corrected static defects detected: <code>8 / 8</code></li>
+<li>Static defects correctly classified (rule + severity): <code>8 / 8</code></li>
+<li>Runtime defects deferred to Week 4 (C-09): <code>1</code></li>
+<li>Collateral findings inside fixture region: <code>0</code></li>
+<li>False positives outside fixture region: <code>0</code></li>
+</ul>
+<h2>Manifest Results</h2>
+<table>
+<thead>
+<tr>
+<th>Defect</th>
+<th>Category</th>
+<th>Stage</th>
+<th>Expected Rule</th>
+<th>Expected Severity</th>
+<th>Status</th>
+<th>Matched Records</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D-01</td>
+<td>MISSING_BOM_CHILD</td>
+<td>static</td>
+<td><code>BOM-MISSING-CHILD</code></td>
+<td>BLOCK</td>
+<td>DETECTED</td>
+<td>BLOCK: BOM-900, GEARBOX-ASSY-900.A, PART-GHOST-999</td>
+</tr>
+<tr>
+<td>D-02</td>
+<td>OBSOLETE_REVISION_USE</td>
+<td>static</td>
+<td><code>REV-OBSOLETE-USE</code></td>
+<td>BLOCK</td>
+<td>DETECTED</td>
+<td>BLOCK: BOM-901, FIX-PIN-001.A, GEARBOX-ASSY-900.A</td>
+</tr>
+<tr>
+<td>D-03</td>
+<td>STALE_DRAWING_LINK</td>
+<td>static</td>
+<td><code>REV-DOC-MISMATCH</code></td>
+<td>WARN</td>
+<td>DETECTED</td>
+<td>WARN: DRW-FIX-001.B, FIX-PLATE-001.A, FIX-PLATE-001.B, REL-900</td>
+</tr>
+<tr>
+<td>D-04</td>
+<td>EFFECTIVITY_OVERLAP</td>
+<td>static</td>
+<td><code>EFF-OVERLAP</code></td>
+<td>BLOCK</td>
+<td>DETECTED</td>
+<td>BLOCK: FIX-BRKT-001.A, FIX-BRKT-001.B</td>
+</tr>
+<tr>
+<td>D-05</td>
+<td>BOM_CYCLE</td>
+<td>static</td>
+<td><code>BOM-CYCLE</code></td>
+<td>BLOCK</td>
+<td>DETECTED</td>
+<td>BLOCK: BOM-902, BOM-903, SA-FIX-A-900.A, SA-FIX-B-900.A</td>
+</tr>
+<tr>
+<td>D-06</td>
+<td>STALE_INSPECTION_PLAN</td>
+<td>static</td>
+<td><code>QUAL-STALE-PLAN</code></td>
+<td>WARN</td>
+<td>DETECTED</td>
+<td>WARN: FIX-PLATE-001.B, IP-FIX-001.A, REL-901</td>
+</tr>
+<tr>
+<td>D-07</td>
+<td>INVALID_BOM_QUANTITY</td>
+<td>static</td>
+<td><code>BOM-QTY-INVALID</code></td>
+<td>BLOCK</td>
+<td>DETECTED</td>
+<td>BLOCK: BOM-904, FIX-PLATE-001.B, GEARBOX-ASSY-900.A</td>
+</tr>
+<tr>
+<td>D-08</td>
+<td>DUPLICATE_BOM_LINE</td>
+<td>static</td>
+<td><code>BOM-DUPLICATE</code></td>
+<td>WARN</td>
+<td>DETECTED</td>
+<td>WARN: BOM-905, BOM-906, FIX-BRKT-001.A, GEARBOX-ASSY-900.A</td>
+</tr>
+<tr>
+<td>D-09</td>
+<td>UNAUTHORIZED_APPROVAL</td>
+<td>runtime</td>
+<td><code>AUTH-DENIED</code></td>
+<td>REJECT</td>
+<td>DEFERRED</td>
+<td>deferred to Week 4 runtime authorization</td>
+</tr>
+</tbody>
+</table>
+<h2>Collateral Findings Inside Fixture Region</h2>
+<p>None.</p>
+<h2>False Positives Outside Fixture Region</h2>
+<p>None.</p>

@@ -8,6 +8,8 @@ from typing import Annotated
 from fastapi import Depends, FastAPI, Query, Request
 from fastapi.responses import JSONResponse
 
+from app.graph_engine.builder import build_graph
+from app.graph_engine.traversal import where_used
 from app.plm.adapter import PLMAdapter
 from app.plm.mock_adapter import (
     BOMCycleError,
@@ -24,6 +26,7 @@ from app.schemas.plm import (
     RelatedRecordOut,
     WhereUsedOut,
 )
+from app.validation.engine import RuleContext, load_validation_config, run_validation
 
 app = FastAPI(title="E-CIA Mock PLM API", version="0.1.0")
 
@@ -125,10 +128,70 @@ def get_item_bom(
 def get_item_where_used(
     item_id: str,
     adapter: AdapterDependency,
+    levels: Annotated[str, Query(pattern=r"^(all|[1-9][0-9]*)$")] = "1",
     as_of: date | None = None,
 ) -> list[WhereUsedOut]:
     adapter.get_item(item_id)
-    return adapter.get_where_used(item_id, as_of=as_of)
+    if levels != "all" and levels == "1":
+        return adapter.get_where_used(item_id, as_of=as_of)
+
+    snapshot = adapter.get_snapshot()
+    graph, _ = build_graph(snapshot)
+    analysis_date = as_of or date.today()
+    revisions = {
+        revision.item_revision_id: revision for revision in snapshot.item_revisions
+    }
+    lines = {line.bom_line_id: BOMLineOut.model_validate(line) for line in snapshot.bom_lines}
+    depth = None if levels == "all" else int(levels)
+    results: list[WhereUsedOut] = []
+    for revision in sorted(snapshot.item_revisions, key=lambda row: row.item_revision_id):
+        if revision.item_id != item_id:
+            continue
+        paths, ancestors = where_used(
+            graph, revision.item_revision_id, as_of=analysis_date,
+            max_depth=depth or 20,
+        )
+        if not paths:
+            continue
+        results.append(WhereUsedOut(
+            item_revision_id=revision.item_revision_id,
+            parents=[revisions[node] for node in ancestors if node in revisions],
+            bom_paths=[
+                [lines[step.edge_key] for step in reversed(path) if step.edge_key in lines]
+                for path in paths
+                if any(step.edge_key in lines for step in path)
+            ],
+        ))
+    return results
+
+
+@app.get("/validation/static-report")
+def static_validation_report(
+    adapter: AdapterDependency, as_of: date | None = None
+) -> dict[str, object]:
+    snapshot = adapter.get_snapshot()
+    graph, _ = build_graph(snapshot)
+    issues = run_validation(
+        RuleContext(
+            snapshot=snapshot,
+            graph=graph,
+            as_of=as_of or date.today(),
+            config=load_validation_config(),
+        )
+    )
+    return {
+        "snapshot_hash": snapshot.snapshot_hash,
+        "issues": [
+            {
+                "rule_id": issue.rule_id,
+                "severity": issue.severity.value,
+                "records": list(issue.records),
+                "message": issue.message,
+                "details": issue.details,
+            }
+            for issue in issues
+        ],
+    }
 
 
 @app.get("/items/{item_id}/documents", response_model=list[RelatedRecordOut])
